@@ -723,22 +723,22 @@ def dial(res):
         f = lambda st: max(0.0, min(1.0, 1 - abs((fn(st) - k + per * 1.5) % per - per / 2) / width))
         return e, f
 
-    def ring(name, r, values, per, pos, rot_expr, rot_fn, small, big, ticks, amb_labels):
+    def ring(name, r, values, per, pos, rot_expr, rot_fn, small, big, ticks, amb_labels, big_color=WHITE, dur=None):
         """A rotating ring whose labels stay upright (counter-rotated, like Orbit) and swell to `big`
         size as they pass under the loupe. small/big: (family, size, max alpha)."""
-        rot = Transform("angle", Dyn("%s * -1" % rot_expr, lambda st: -rot_fn(st)))
-        up = lambda: Transform("angle", Dyn(rot_expr, rot_fn))
+        rot = Transform("angle", Dyn("%s * -1" % rot_expr, lambda st: -rot_fn(st)), dur,
+                        "EASE_IN_OUT" if dur else "LINEAR", "COUNTER_CLOCKWISE" if dur else None)
+        up = lambda: Transform("angle", Dyn(rot_expr, rot_fn), dur, "EASE_IN_OUT" if dur else "LINEAR",
+                               "CLOCKWISE" if dur else None)
         labels = []
         for k, txt in values:
             ang = k / per * 360
             x, y = ring_xy(r, ang)
-            e, f = near(pos, k, per, per / 18)
+            e, f = near(pos, k, per, per / 22)
             sf, ss, sa = small
-            bf, bs, ba = big
+            # labels fade out as they slide under the window, where the fixed readout takes over
             labels.append(Text(x - ss * 1.4, y - ss * 0.8, ss * 2.8, ss * 1.6, sf, ss, Txt(txt),
                                alpha=Dyn("%d * (1 - %s)" % (sa, e), lambda st, f=f: sa * (1 - f(st))), angle=up()))
-            labels.append(Text(x - bs * 1.4, y - bs * 0.8, bs * 2.8, bs * 1.6, bf, bs, Txt(txt),
-                               alpha=Dyn("%d * %s" % (ba, e), lambda st, f=f: ba * f(st)), angle=up()))
         return Group([Draw(ticks, amb=0), Group(labels, amb=amb_labels)], name=name, angle=rot)
 
     hpos = ("([HOUR_0_11] + [MINUTE] / 60)", lambda st: st["h11"] + st["m"] / 60)
@@ -751,7 +751,7 @@ def dial(res):
     hours = ring("hour_ring", 186, [(k, "%d" % (k or 12)) for k in range(12)], 12, hpos,
                  "([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30",
                  lambda st: (st["h11"] + st["m"] / 60 + st["sms"] / 3600) * 30,
-                 ("geistpixel_circle", 22, 150), ("geistpixel_circle", 32, 255), hticks, 210)
+                 ("geistpixel_circle", 22, 150), None, hticks, 210)
     # Minutes: fine tick track (majors every 5), mono numerals.
     mticks = []
     for i in range(120):
@@ -763,27 +763,29 @@ def dial(res):
                            1.8 if major else 1.1))
     minutes = ring("minute_ring", 136, [(k * 5, "%02d" % (k * 5)) for k in range(12)], 60, mpos,
                    "([MINUTE] + [SECOND_MILLISECOND] / 60) * 6", lambda st: (st["m"] + st["sms"] / 60) * 6,
-                   ("geistmono_medium", 12, 130), ("geistmono_medium", 21, 255), mticks, 150)
+                   ("geistmono_medium", 12, 130), None, mticks, 150)
     # Seconds: a ring of dots, every fifth one brighter; labels every 10 s.
     sticks = [Circle(*ring_xy(113, i * 6), 2.0 if i % 5 else 3.2, fill="#59FFFFFF" if i % 5 else "#D9FFFFFF")
               for i in range(60)]
     seconds = ring("second_ring", 99, [(k * 10, "%02d" % (k * 10)) for k in range(6)], 60, spos,
                    "[SECOND_MILLISECOND] * 6", lambda st: st["sms"] * 6,
-                   ("geistmono_medium", 9, 110), ("geistmono_medium", 13, 255), sticks, 0)
+                   ("geistmono_medium", 9, 110), None, sticks, 0)
 
     hair = Draw([Circle(C, C, 2 * 168, stroke="#1FFFFFFF", sw=1), Circle(C, C, 2 * 124, stroke="#1FFFFFFF", sw=1)],
                 amb=0)
-    # The loupe: a tinted glass capsule over 12 o'clock, accent index ticks at each ring's edge.
-    lx, lw, ly, lh = C - 34, 68, 6, 136
-    glass = Draw([RRect(lx, ly, lw, lh, 34, fill="#14FFFFFF")], amb=0)
-    rim = Draw([RRect(lx, ly, lw, lh, 34, stroke=WHITE, sw=1.6)], amb=150)
-    idx = []
-    for rr in (214, 161, 113):
-        y = C - rr
-        idx += [Line(lx - 7, y, lx + 1, y, ACCENT, 2.2), Line(lx + lw - 1, y, lx + lw + 7, y, ACCENT, 2.2)]
-    idx.append(Circle(C, 3, 6, fill=ACCENT))
-    index = accent_dot([Draw(idx)], [Draw(idx, amb=0)])
-
+    # The window: a crisp hairline rectangle over 12 o'clock, split into hour / minute / seconds cells.
+    # The rings slide underneath; each cell holds a fixed, centred readout.
+    lx, lw, ly, lh = C - 38, 76, 8, 132
+    div1, div2 = C - 166, C - 122
+    glass = Draw([RRect(lx, ly, lw, lh, 3, fill="#F2000000")])
+    frame = [RRect(lx, ly, lw, lh, 3, stroke=WHITE, sw=1.4),
+             Line(lx, div1, lx + lw, div1, "#66FFFFFF", 1), Line(lx, div2, lx + lw, div2, "#66FFFFFF", 1)]
+    rim = Draw(frame, amb=150)
+    readout = [
+        Clock(lx, ly + 2, lw, div1 - ly - 2, "hh", "geistpixel_circle", 34, amb=255),
+        Clock(lx, div1, lw, div2 - div1, "mm", "geistmono_medium", 24, amb=220),
+        Clock(lx, div2, lw, ly + lh - div2, "ss", "geistmono_medium", 15, color=ACCENT, amb=0),
+    ]
     date = Text(C - 60, C - 62, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=200, amb=150, spacing=0.12,
                 launch="CALENDAR")
     slots = [
@@ -796,13 +798,13 @@ def dial(res):
     ]
     nodes = [
         Image("dial_texture", os.path.join(res, "dial_texture.png"), amb=0),
-        hair, seconds, minutes, hours, glass, rim, index, date, *slots,
+        hair, seconds, minutes, hours, glass, rim, *readout, date, *slots,
     ]
     # Power-down: texture and seconds go first, then minute ticks, then hours settle; loupe stays.
-    for n, off in zip(nodes, [0.0, 0.05, 0.0, 0.2, 0.4, 0.15, 0.55, 0.5, 0.3, 0.3, 0.3, 0.3]):
+    for n, off in zip(nodes, [0.0, 0.05, 0.0, 0.2, 0.4, 0.15, 0.55, 0.6, 0.5, 0.0, 0.3, 0.3, 0.3, 0.3]):
         stagger(n, off)
-    configs = [color_config("accent", "accent_label", ACCENTS), bool_config("aod_accent", "aod_accent_label")]
-    return nodes, configs, FLAVORS_2
+    configs = [color_config("accent", "accent_label", ACCENTS)]
+    return nodes, configs, [(i, n, [o for o in opts if o[0] == "accent"]) for i, n, opts in FLAVORS_2]
 
 
 # =====================================================================

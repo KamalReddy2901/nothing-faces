@@ -10,19 +10,15 @@
 <ColorOption id="2" displayName="accent_yellow" colors="#FFFFC21A"/>
 <ColorOption id="3" displayName="accent_white" colors="#FFFFFFFF"/>
 </ColorConfiguration>
-<BooleanConfiguration id="aod_accent" displayName="aod_accent_label" defaultValue="TRUE"/>
 <Flavors defaultValue="0">
 <Flavor id="0" displayName="flavor_signal">
 <Configuration id="accent" optionId="0"/>
-<Configuration id="aod_accent" optionId="TRUE"/>
 </Flavor>
 <Flavor id="1" displayName="flavor_mono">
 <Configuration id="accent" optionId="3"/>
-<Configuration id="aod_accent" optionId="FALSE"/>
 </Flavor>
 <Flavor id="2" displayName="flavor_amber">
 <Configuration id="accent" optionId="1"/>
-<Configuration id="aod_accent" optionId="TRUE"/>
 </Flavor>
 </Flavors>
 </UserConfigurations>
@@ -105,63 +101,33 @@
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
 <PartText x="212" y="119" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">00</Font></Text>
-</PartText>
-<PartText x="207" y="116" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">00</Font></Text>
 </PartText>
 <PartText x="298" y="168" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">10</Font></Text>
-</PartText>
-<PartText x="293" y="165" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">10</Font></Text>
 </PartText>
 <PartText x="298" y="267" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">20</Font></Text>
-</PartText>
-<PartText x="293" y="264" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">20</Font></Text>
 </PartText>
 <PartText x="212" y="317" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">30</Font></Text>
-</PartText>
-<PartText x="207" y="314" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">30</Font></Text>
 </PartText>
 <PartText x="127" y="267" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">40</Font></Text>
-</PartText>
-<PartText x="121" y="264" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">40</Font></Text>
 </PartText>
 <PartText x="127" y="168" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">50</Font></Text>
-</PartText>
-<PartText x="121" y="165" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">50</Font></Text>
 </PartText>
 </Group>
 </Group>
@@ -294,123 +260,63 @@
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.2" interpolation="EASE_IN_OUT"/>
 <PartText x="208" y="79" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">00</Font></Text>
-</PartText>
-<PartText x="196" y="72" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">00</Font></Text>
 </PartText>
 <PartText x="276" y="98" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">05</Font></Text>
-</PartText>
-<PartText x="264" y="90" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">05</Font></Text>
 </PartText>
 <PartText x="326" y="147" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">10</Font></Text>
-</PartText>
-<PartText x="313" y="140" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">10</Font></Text>
 </PartText>
 <PartText x="344" y="215" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">15</Font></Text>
-</PartText>
-<PartText x="332" y="208" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">15</Font></Text>
 </PartText>
 <PartText x="326" y="283" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">20</Font></Text>
-</PartText>
-<PartText x="313" y="276" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">20</Font></Text>
 </PartText>
 <PartText x="276" y="333" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">25</Font></Text>
-</PartText>
-<PartText x="264" y="326" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">25</Font></Text>
 </PartText>
 <PartText x="208" y="351" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">30</Font></Text>
-</PartText>
-<PartText x="196" y="344" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">30</Font></Text>
 </PartText>
 <PartText x="140" y="333" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">35</Font></Text>
-</PartText>
-<PartText x="128" y="326" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">35</Font></Text>
 </PartText>
 <PartText x="90" y="283" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">40</Font></Text>
-</PartText>
-<PartText x="78" y="276" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">40</Font></Text>
 </PartText>
 <PartText x="72" y="215" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">45</Font></Text>
-</PartText>
-<PartText x="60" y="208" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">45</Font></Text>
 </PartText>
 <PartText x="90" y="147" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">50</Font></Text>
-</PartText>
-<PartText x="78" y="140" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">50</Font></Text>
 </PartText>
 <PartText x="140" y="98" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 2.73, 0, 1))"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">55</Font></Text>
-</PartText>
-<PartText x="128" y="90" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 3.33, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">55</Font></Text>
 </PartText>
 </Group>
 </Group>
@@ -567,163 +473,78 @@
 <Variant mode="AMBIENT" target="alpha" value="210" duration="0.4" startOffset="0.4" interpolation="EASE_IN_OUT"/>
 <PartText x="194" y="21" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">12</Font></Text>
-</PartText>
-<PartText x="180" y="13" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">12</Font></Text>
 </PartText>
 <PartText x="287" y="46" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">1</Font></Text>
-</PartText>
-<PartText x="273" y="38" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">1</Font></Text>
 </PartText>
 <PartText x="355" y="114" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">2</Font></Text>
-</PartText>
-<PartText x="341" y="106" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">2</Font></Text>
 </PartText>
 <PartText x="380" y="207" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">3</Font></Text>
-</PartText>
-<PartText x="366" y="199" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">3</Font></Text>
 </PartText>
 <PartText x="355" y="300" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">4</Font></Text>
-</PartText>
-<PartText x="341" y="292" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">4</Font></Text>
 </PartText>
 <PartText x="287" y="368" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">5</Font></Text>
-</PartText>
-<PartText x="273" y="360" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">5</Font></Text>
 </PartText>
 <PartText x="194" y="393" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">6</Font></Text>
-</PartText>
-<PartText x="180" y="385" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">6</Font></Text>
 </PartText>
 <PartText x="101" y="368" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">7</Font></Text>
-</PartText>
-<PartText x="87" y="360" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">7</Font></Text>
 </PartText>
 <PartText x="33" y="300" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">8</Font></Text>
-</PartText>
-<PartText x="19" y="292" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">8</Font></Text>
 </PartText>
 <PartText x="8" y="207" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">9</Font></Text>
-</PartText>
-<PartText x="-6" y="199" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">9</Font></Text>
 </PartText>
 <PartText x="33" y="114" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">10</Font></Text>
-</PartText>
-<PartText x="19" y="106" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">10</Font></Text>
 </PartText>
 <PartText x="101" y="46" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 0.55, 0, 1))"/>
 <Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">11</Font></Text>
-</PartText>
-<PartText x="87" y="38" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
-<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 0.67, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">11</Font></Text>
 </PartText>
 </Group>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.15" interpolation="EASE_IN_OUT"/>
-<RoundRectangle x="191" y="6" width="68" height="136" cornerRadiusX="34" cornerRadiusY="34"><Fill color="#14FFFFFF"/></RoundRectangle>
+<RoundRectangle x="187" y="8" width="76" height="132" cornerRadiusX="3" cornerRadiusY="3"><Fill color="#F2000000"/></RoundRectangle>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.55" interpolation="EASE_IN_OUT"/>
-<RoundRectangle x="191" y="6" width="68" height="136" cornerRadiusX="34" cornerRadiusY="34"><Stroke color="#FFFFFFFF" thickness="1.6"/></RoundRectangle>
+<RoundRectangle x="187" y="8" width="76" height="132" cornerRadiusX="3" cornerRadiusY="3"><Stroke color="#FFFFFFFF" thickness="1.4"/></RoundRectangle>
+<Line startX="187" startY="59" endX="263" endY="59"><Stroke color="#66FFFFFF" thickness="1" cap="ROUND"/></Line>
+<Line startX="187" startY="103" endX="263" endY="103"><Stroke color="#66FFFFFF" thickness="1" cap="ROUND"/></Line>
 </PartDraw>
-<BooleanConfiguration id="aod_accent">
-<BooleanOption id="TRUE">
-<Group name="g_54" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Line startX="184" startY="11" endX="192" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="11" endX="266" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="184" startY="64" endX="192" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="64" endX="266" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="184" startY="112" endX="192" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="112" endX="266" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Ellipse x="222" y="0" width="6" height="6"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
-</PartDraw>
-</Group>
-</BooleanOption>
-<BooleanOption id="FALSE">
-<Group name="g_55" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/>
-<Line startX="184" startY="11" endX="192" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="11" endX="266" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="184" startY="64" endX="192" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="64" endX="266" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="184" startY="112" endX="192" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Line startX="258" startY="112" endX="266" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
-<Ellipse x="222" y="0" width="6" height="6"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
-</PartDraw>
-</Group>
-</BooleanOption>
-</BooleanConfiguration>
+<DigitalClock x="187" y="10" width="76" height="49"><Variant mode="AMBIENT" target="alpha" value="255" duration="0.4" startOffset="0.6" interpolation="EASE_IN_OUT"/><TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="49"><Font family="geistpixel_circle" size="34" color="#FFFFFFFF"/></TimeText></DigitalClock>
+<DigitalClock x="187" y="59" width="76" height="44"><Variant mode="AMBIENT" target="alpha" value="220" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/><TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="44"><Font family="geistmono_medium" size="24" color="#FFFFFFFF"/></TimeText></DigitalClock>
+<DigitalClock x="187" y="103" width="76" height="37"><Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/><TimeText format="ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="37"><Font family="geistmono_medium" size="15" color="[CONFIGURATION.accent.0]"/></TimeText></DigitalClock>
 <PartText x="165" y="163" width="120" height="18" pivotX="0.5" pivotY="0.5" alpha="200">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 <Launch target="CALENDAR"/>

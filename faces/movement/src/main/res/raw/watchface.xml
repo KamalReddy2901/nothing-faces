@@ -386,14 +386,14 @@
 </PartDraw>
 <BooleanConfiguration id="aod_accent">
 <BooleanOption id="TRUE">
-<Group name="g_61" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_59" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
 </PartDraw>
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g_62" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_60" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" interpolation="EASE_IN_OUT"/>
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>

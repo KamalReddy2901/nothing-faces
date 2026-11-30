@@ -577,7 +577,7 @@ class Clock(Node):
     def svg(self, st):
         hh = "%02d" % (st["h24"] if st["is24"] else st["h12"])
         mm = "%02d" % st["m"]
-        text = {"hh": hh, "mm": mm, "hh:mm": hh + ":" + mm}[self.fmt]
+        text = {"hh": hh, "mm": mm, "ss": "%02d" % st["s"], "hh:mm": hh + ":" + mm}[self.fmt]
         x, y, w, h = self.box
         return svg_text(x, y, w, h, self.family, self.size, self.color, self.align, text, self.opacity(st), st)
 
