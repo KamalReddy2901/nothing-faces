@@ -41,13 +41,27 @@ Long-press the face, then Customise:
 - Matrix shows the weather condition as a 9×9 dot glyph (sun/moon, partly cloudy, cloud, rain,
   storm, snow, fog, wind) with the temperature, and `--°` when weather is unavailable.
 
+## Install on a Galaxy Watch 7
+
+Each face is its own APK (`faces/<name>/build/outputs/apk/release/`). With wireless debugging on
+(Settings → Developer options → Wireless debugging):
+
+```sh
+adb pair WATCH_IP:PAIRING_PORT        # enter the 6-digit code
+adb connect WATCH_IP:DEBUG_PORT
+adb -s WATCH_IP:DEBUG_PORT install -r nothing-orbit.apk   # repeat for each face
+```
+
+Then long-press the current watch face, scroll to the end and tap **+** to pick one. Always update
+with `install -r` and the same release key, or Android refuses the update.
+
 ## Layout
 
 ```
 faces/<name>/        one APK per face (WFF allows one face per package)
 shared/res/font/     Geist, Geist Mono, Geist Pixel Circle (OFL, see shared/OFL-Geist.txt)
 tools/wff.py         small scene model: emits WFF XML and an SVG preview from one source
-tools/build_faces.py the three faces; writes faces/*/src/main/res/raw/watchface.xml
+tools/build_faces.py all six faces; writes faces/*/src/main/res/raw/watchface.xml
 tools/validate.py    checks the XML against the official WFF XSD
 tools/render_previews.py  PNG + GIF previews and the picker preview drawable
 ```
@@ -67,9 +81,9 @@ an install signed with the release key.
 
 ## Checks run
 
-- All three `watchface.xml` files validate against the official WFF v4 XSD (shipped inside
+- All six `watchface.xml` files validate against the official WFF v4 XSD (shipped inside
   Google's `validator-push-cli`).
 - Google's validator passes 8 of 10 checks (WFF, memory footprint, manifest, SDK, signature). The
   two it flags are Watch Face Push-only rules (package naming for Push installs, and the
   `classes.dex` AGP always adds), which don't apply to an adb install.
-- Not yet run on a real watch.
+- Installed and running on Kamal's Galaxy Watch 7 (Wear OS 6).
