@@ -270,7 +270,7 @@
 <Ellipse x="0.17" y="0.83" width="4.6" height="4.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
 </Group>
-<Group name="g_86" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="0">
+<Group name="g_56" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="0">
 <Variant mode="AMBIENT" target="alpha" value="255" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 <PartDraw x="221" y="15" width="8" height="8" pivotX="0.5" pivotY="0.5" alpha="110">
 <Ellipse x="0.75" y="0.75" width="6.5" height="6.5"><Fill color="#FFFFFFFF"/></Ellipse>
@@ -311,7 +311,7 @@
 </Group>
 <Group name="strips" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Gyro x="clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -10" y="clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -10"/>
-<Group name="g_87" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_57" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.1" interpolation="EASE_IN_OUT"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Arc centerX="225" centerY="225" width="356" height="356" startAngle="232" endAngle="308"><Stroke color="#2EFFFFFF" thickness="5" cap="ROUND"/></Arc>
@@ -323,7 +323,7 @@
 <Text align="CENTER"><Font family="geist_medium" size="9" color="#FFFFFFFF" letterSpacing="0.12">STEP</Font></Text>
 </PartText>
 </Group>
-<Group name="g_88" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_58" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.1" interpolation="EASE_IN_OUT"/>
 <Launch target="BATTERY_STATUS"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
@@ -479,14 +479,14 @@
 </PartDraw>
 <BooleanConfiguration id="aod_accent">
 <BooleanOption id="TRUE">
-<Group name="g_89" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_59" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
 </PartDraw>
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g_90" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_60" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.6" interpolation="EASE_IN_OUT"/>
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>

@@ -18,8 +18,8 @@ android {
         applicationId = "app.nothingfaces.dial"
         minSdk = 36 // Watch Face Format v4 needs Wear OS 6
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     sourceSets {

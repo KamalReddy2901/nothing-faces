@@ -31,514 +31,775 @@
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
 <Image resource="dial_texture"/>
 </PartImage>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.05" interpolation="EASE_IN_OUT"/>
+<Ellipse x="57" y="57" width="336" height="336"><Stroke color="#1FFFFFFF" thickness="1"/></Ellipse>
+<Ellipse x="101" y="101" width="248" height="248"><Stroke color="#1FFFFFFF" thickness="1"/></Ellipse>
+</PartDraw>
 <Group name="second_ring" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND_MILLISECOND] * -6"/>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6 * -1"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
-<Ellipse x="223.3" y="107.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="235.93" y="108.44" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="247.92" y="110.33" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="259.65" y="113.48" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="270.98" y="117.83" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="281.3" y="122.84" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="291.98" y="129.95" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="301.42" y="137.6" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="310" y="146.18" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="317.65" y="155.62" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="323.76" y="165.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="329.77" y="176.62" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="334.12" y="187.95" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="337.27" y="199.68" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="339.16" y="211.67" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="339.3" y="223.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="339.16" y="235.93" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="337.27" y="247.92" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="334.12" y="259.65" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="329.77" y="270.98" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="323.76" y="281.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="317.65" y="291.98" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="310" y="301.42" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="301.42" y="310" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="291.98" y="317.65" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="281.3" y="323.76" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="270.98" y="329.77" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="259.65" y="334.12" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="247.92" y="337.27" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="235.93" y="339.16" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="223.3" y="339.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="211.67" y="339.16" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="199.68" y="337.27" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="187.95" y="334.12" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="176.62" y="329.77" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="165.3" y="323.76" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="155.62" y="317.65" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="146.18" y="310" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="137.6" y="301.42" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="129.95" y="291.98" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="122.84" y="281.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="117.83" y="270.98" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="113.48" y="259.65" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="110.33" y="247.92" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="108.44" y="235.93" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="107.3" y="223.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="108.44" y="211.67" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="110.33" y="199.68" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="113.48" y="187.95" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="117.83" y="176.62" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="122.84" y="165.3" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="129.95" y="155.62" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="137.6" y="146.18" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="146.18" y="137.6" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="155.62" y="129.95" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="165.3" y="122.84" width="3.4" height="3.4"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="176.62" y="117.83" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="187.95" y="113.48" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="199.68" y="110.33" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
-<Ellipse x="211.67" y="108.44" width="2.4" height="2.4"><Fill color="#8CFFFFFF"/></Ellipse>
+<Ellipse x="223.4" y="110.4" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="235.81" y="111.62" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="247.49" y="113.47" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="258.92" y="116.53" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="269.96" y="120.77" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="279.9" y="125.54" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="290.42" y="132.58" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="299.61" y="140.02" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="307.98" y="148.39" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="315.42" y="157.58" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="321.26" y="166.9" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="327.23" y="178.04" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="331.47" y="189.08" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="334.53" y="200.51" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="336.38" y="212.19" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="336.4" y="223.4" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="336.38" y="235.81" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="334.53" y="247.49" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="331.47" y="258.92" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="327.23" y="269.96" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="321.26" y="279.9" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="315.42" y="290.42" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="307.98" y="299.61" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="299.61" y="307.98" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="290.42" y="315.42" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="279.9" y="321.26" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="269.96" y="327.23" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="258.92" y="331.47" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="247.49" y="334.53" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="235.81" y="336.38" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="223.4" y="336.4" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="212.19" y="336.38" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="200.51" y="334.53" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="189.08" y="331.47" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="178.04" y="327.23" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="166.9" y="321.26" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="157.58" y="315.42" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="148.39" y="307.98" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="140.02" y="299.61" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="132.58" y="290.42" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="125.54" y="279.9" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="120.77" y="269.96" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="116.53" y="258.92" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="113.47" y="247.49" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="111.62" y="235.81" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="110.4" y="223.4" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="111.62" y="212.19" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="113.47" y="200.51" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="116.53" y="189.08" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="120.77" y="178.04" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="125.54" y="166.9" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="132.58" y="157.58" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="140.02" y="148.39" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="148.39" y="140.02" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="157.58" y="132.58" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="166.9" y="125.54" width="3.2" height="3.2"><Fill color="#D9FFFFFF"/></Ellipse>
+<Ellipse x="178.04" y="120.77" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="189.08" y="116.53" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="200.51" y="113.47" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
+<Ellipse x="212.19" y="111.62" width="2" height="2"><Fill color="#59FFFFFF"/></Ellipse>
 </PartDraw>
 <Group name="g_51" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
-<Group name="g_52" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="0"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">00</Font></Text>
+<PartText x="212" y="119" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">00</Font></Text>
 </PartText>
-</Group>
-<Group name="g_53" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="60"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">10</Font></Text>
+<PartText x="207" y="116" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 0 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">00</Font></Text>
 </PartText>
-</Group>
-<Group name="g_54" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="120"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">20</Font></Text>
+<PartText x="298" y="168" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">10</Font></Text>
 </PartText>
-</Group>
-<Group name="g_55" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="180"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">30</Font></Text>
+<PartText x="293" y="165" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 10 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">10</Font></Text>
 </PartText>
-</Group>
-<Group name="g_56" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="240"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">40</Font></Text>
+<PartText x="298" y="267" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">20</Font></Text>
 </PartText>
-</Group>
-<Group name="g_57" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="300"/>
-<PartText x="201" y="116" width="48" height="15" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 82 * clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="10" color="#FFFFFFFF">50</Font></Text>
+<PartText x="293" y="264" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 20 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">20</Font></Text>
 </PartText>
-</Group>
+<PartText x="212" y="317" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">30</Font></Text>
+</PartText>
+<PartText x="207" y="314" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 30 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">30</Font></Text>
+</PartText>
+<PartText x="127" y="267" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">40</Font></Text>
+</PartText>
+<PartText x="121" y="264" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 40 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">40</Font></Text>
+</PartText>
+<PartText x="127" y="168" width="25" height="14" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="110 * (1 - clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="9" color="#FFFFFFFF">50</Font></Text>
+</PartText>
+<PartText x="121" y="165" width="36" height="21" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs(([SECOND_MILLISECOND] - 50 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF">50</Font></Text>
+</PartText>
 </Group>
 </Group>
 <Group name="minute_ring" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * -6"/>
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6 * -1"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.2" interpolation="EASE_IN_OUT"/>
-<Line startX="225" startY="55" endX="225" endY="63"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="242.77" startY="55.93" endX="242.35" endY="59.91"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="260.34" startY="58.71" endX="259.51" endY="62.63"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="277.53" startY="63.32" endX="276.3" endY="67.12"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="294.15" startY="69.7" endX="292.52" endY="73.35"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="310" startY="77.78" endX="306" endY="84.7"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="324.92" startY="87.47" endX="322.57" endY="90.7"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="338.75" startY="98.67" endX="336.08" endY="101.64"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="351.33" startY="111.25" endX="348.36" endY="113.92"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="362.53" startY="125.08" endX="359.3" endY="127.43"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="372.22" startY="140" endX="365.3" endY="144"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="380.3" startY="155.85" endX="376.65" endY="157.48"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="386.68" startY="172.47" endX="382.88" endY="173.7"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="391.29" startY="189.66" endX="387.37" endY="190.49"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="394.07" startY="207.23" endX="390.09" endY="207.65"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="395" startY="225" endX="387" endY="225"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="394.07" startY="242.77" endX="390.09" endY="242.35"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="391.29" startY="260.34" endX="387.37" endY="259.51"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="386.68" startY="277.53" endX="382.88" endY="276.3"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="380.3" startY="294.15" endX="376.65" endY="292.52"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="372.22" startY="310" endX="365.3" endY="306"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="362.53" startY="324.92" endX="359.3" endY="322.57"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="351.33" startY="338.75" endX="348.36" endY="336.08"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="338.75" startY="351.33" endX="336.08" endY="348.36"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="324.92" startY="362.53" endX="322.57" endY="359.3"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="310" startY="372.22" endX="306" endY="365.3"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="294.15" startY="380.3" endX="292.52" endY="376.65"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="277.53" startY="386.68" endX="276.3" endY="382.88"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="260.34" startY="391.29" endX="259.51" endY="387.37"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="242.77" startY="394.07" endX="242.35" endY="390.09"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="225" startY="395" endX="225" endY="387"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="207.23" startY="394.07" endX="207.65" endY="390.09"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="189.66" startY="391.29" endX="190.49" endY="387.37"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="172.47" startY="386.68" endX="173.7" endY="382.88"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="155.85" startY="380.3" endX="157.48" endY="376.65"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="140" startY="372.22" endX="144" endY="365.3"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="125.08" startY="362.53" endX="127.43" endY="359.3"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="111.25" startY="351.33" endX="113.92" endY="348.36"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="98.67" startY="338.75" endX="101.64" endY="336.08"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="87.47" startY="324.92" endX="90.7" endY="322.57"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="77.78" startY="310" endX="84.7" endY="306"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="69.7" startY="294.15" endX="73.35" endY="292.52"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="63.32" startY="277.53" endX="67.12" endY="276.3"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="58.71" startY="260.34" endX="62.63" endY="259.51"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="55.93" startY="242.77" endX="59.91" endY="242.35"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="55" startY="225" endX="63" endY="225"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="55.93" startY="207.23" endX="59.91" endY="207.65"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="58.71" startY="189.66" endX="62.63" endY="190.49"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="63.32" startY="172.47" endX="67.12" endY="173.7"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="69.7" startY="155.85" endX="73.35" endY="157.48"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="77.78" startY="140" endX="84.7" endY="144"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="87.47" startY="125.08" endX="90.7" endY="127.43"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="98.67" startY="111.25" endX="101.64" endY="113.92"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="111.25" startY="98.67" endX="113.92" endY="101.64"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="125.08" startY="87.47" endX="127.43" endY="90.7"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="140" startY="77.78" endX="144" endY="84.7"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/></Line>
-<Line startX="155.85" startY="69.7" endX="157.48" endY="73.35"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="172.47" startY="63.32" endX="173.7" endY="67.12"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="189.66" startY="58.71" endX="190.49" endY="62.63"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
-<Line startX="207.23" startY="55.93" endX="207.65" endY="59.91"><Stroke color="#80FFFFFF" thickness="1.2" cap="ROUND"/></Line>
+<Line startX="225" startY="64" endX="225" endY="73"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="233.43" startY="64.22" endX="233.27" endY="67.22"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="241.83" startY="64.88" endX="241.31" endY="69.85"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="250.19" startY="65.98" endX="249.72" endY="68.95"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="258.47" startY="67.52" endX="257.43" endY="72.41"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="266.67" startY="69.49" endX="265.89" endY="72.38"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="274.75" startY="71.88" endX="273.21" endY="76.64"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="282.7" startY="74.69" endX="281.62" endY="77.49"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="290.48" startY="77.92" endX="288.45" endY="82.49"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="298.09" startY="81.55" endX="296.73" endY="84.22"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="305.5" startY="85.57" endX="301" endY="93.36"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="312.69" startY="89.97" endX="311.05" endY="92.49"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="319.63" startY="94.75" endX="316.69" endY="98.79"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="326.32" startY="99.88" endX="324.43" endY="102.21"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="332.73" startY="105.35" endX="329.38" endY="109.07"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="338.84" startY="111.16" endX="336.72" endY="113.28"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="344.65" startY="117.27" endX="340.93" endY="120.62"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="350.12" startY="123.68" endX="347.79" endY="125.57"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="355.25" startY="130.37" endX="351.21" endY="133.31"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="360.03" startY="137.31" endX="357.51" endY="138.95"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="364.43" startY="144.5" endX="356.64" endY="149"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="368.45" startY="151.91" endX="365.78" endY="153.27"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="372.08" startY="159.52" endX="367.51" endY="161.55"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="375.31" startY="167.3" endX="372.51" endY="168.38"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="378.12" startY="175.25" endX="373.36" endY="176.79"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="380.51" startY="183.33" endX="377.62" endY="184.11"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="382.48" startY="191.53" endX="377.59" endY="192.57"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="384.02" startY="199.81" endX="381.05" endY="200.28"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="385.12" startY="208.17" endX="380.15" endY="208.69"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="385.78" startY="216.57" endX="382.78" endY="216.73"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="386" startY="225" endX="377" endY="225"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="385.78" startY="233.43" endX="382.78" endY="233.27"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="385.12" startY="241.83" endX="380.15" endY="241.31"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="384.02" startY="250.19" endX="381.05" endY="249.72"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="382.48" startY="258.47" endX="377.59" endY="257.43"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="380.51" startY="266.67" endX="377.62" endY="265.89"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="378.12" startY="274.75" endX="373.36" endY="273.21"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="375.31" startY="282.7" endX="372.51" endY="281.62"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="372.08" startY="290.48" endX="367.51" endY="288.45"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="368.45" startY="298.09" endX="365.78" endY="296.73"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="364.43" startY="305.5" endX="356.64" endY="301"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="360.03" startY="312.69" endX="357.51" endY="311.05"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="355.25" startY="319.63" endX="351.21" endY="316.69"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="350.12" startY="326.32" endX="347.79" endY="324.43"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="344.65" startY="332.73" endX="340.93" endY="329.38"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="338.84" startY="338.84" endX="336.72" endY="336.72"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="332.73" startY="344.65" endX="329.38" endY="340.93"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="326.32" startY="350.12" endX="324.43" endY="347.79"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="319.63" startY="355.25" endX="316.69" endY="351.21"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="312.69" startY="360.03" endX="311.05" endY="357.51"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="305.5" startY="364.43" endX="301" endY="356.64"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="298.09" startY="368.45" endX="296.73" endY="365.78"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="290.48" startY="372.08" endX="288.45" endY="367.51"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="282.7" startY="375.31" endX="281.62" endY="372.51"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="274.75" startY="378.12" endX="273.21" endY="373.36"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="266.67" startY="380.51" endX="265.89" endY="377.62"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="258.47" startY="382.48" endX="257.43" endY="377.59"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="250.19" startY="384.02" endX="249.72" endY="381.05"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="241.83" startY="385.12" endX="241.31" endY="380.15"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="233.43" startY="385.78" endX="233.27" endY="382.78"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="225" startY="386" endX="225" endY="377"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="216.57" startY="385.78" endX="216.73" endY="382.78"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="208.17" startY="385.12" endX="208.69" endY="380.15"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="199.81" startY="384.02" endX="200.28" endY="381.05"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="191.53" startY="382.48" endX="192.57" endY="377.59"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="183.33" startY="380.51" endX="184.11" endY="377.62"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="175.25" startY="378.12" endX="176.79" endY="373.36"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="167.3" startY="375.31" endX="168.38" endY="372.51"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="159.52" startY="372.08" endX="161.55" endY="367.51"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="151.91" startY="368.45" endX="153.27" endY="365.78"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="144.5" startY="364.43" endX="149" endY="356.64"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="137.31" startY="360.03" endX="138.95" endY="357.51"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="130.37" startY="355.25" endX="133.31" endY="351.21"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="123.68" startY="350.12" endX="125.57" endY="347.79"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="117.27" startY="344.65" endX="120.62" endY="340.93"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="111.16" startY="338.84" endX="113.28" endY="336.72"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="105.35" startY="332.73" endX="109.07" endY="329.38"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="99.88" startY="326.32" endX="102.21" endY="324.43"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="94.75" startY="319.63" endX="98.79" endY="316.69"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="89.97" startY="312.69" endX="92.49" endY="311.05"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="85.57" startY="305.5" endX="93.36" endY="301"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="81.55" startY="298.09" endX="84.22" endY="296.73"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="77.92" startY="290.48" endX="82.49" endY="288.45"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="74.69" startY="282.7" endX="77.49" endY="281.62"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="71.88" startY="274.75" endX="76.64" endY="273.21"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="69.49" startY="266.67" endX="72.38" endY="265.89"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="67.52" startY="258.47" endX="72.41" endY="257.43"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="65.98" startY="250.19" endX="68.95" endY="249.72"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="64.88" startY="241.83" endX="69.85" endY="241.31"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="64.22" startY="233.43" endX="67.22" endY="233.27"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="64" startY="225" endX="73" endY="225"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="64.22" startY="216.57" endX="67.22" endY="216.73"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="64.88" startY="208.17" endX="69.85" endY="208.69"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="65.98" startY="199.81" endX="68.95" endY="200.28"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="67.52" startY="191.53" endX="72.41" endY="192.57"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="69.49" startY="183.33" endX="72.38" endY="184.11"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="71.88" startY="175.25" endX="76.64" endY="176.79"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="74.69" startY="167.3" endX="77.49" endY="168.38"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="77.92" startY="159.52" endX="82.49" endY="161.55"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="81.55" startY="151.91" endX="84.22" endY="153.27"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="85.57" startY="144.5" endX="93.36" endY="149"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="89.97" startY="137.31" endX="92.49" endY="138.95"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="94.75" startY="130.37" endX="98.79" endY="133.31"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="99.88" startY="123.68" endX="102.21" endY="125.57"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="105.35" startY="117.27" endX="109.07" endY="120.62"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="111.16" startY="111.16" endX="113.28" endY="113.28"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="117.27" startY="105.35" endX="120.62" endY="109.07"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="123.68" startY="99.88" endX="125.57" endY="102.21"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="130.37" startY="94.75" endX="133.31" endY="98.79"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="137.31" startY="89.97" endX="138.95" endY="92.49"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="144.5" startY="85.57" endX="149" endY="93.36"><Stroke color="#FFFFFFFF" thickness="1.8" cap="ROUND"/></Line>
+<Line startX="151.91" startY="81.55" endX="153.27" endY="84.22"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="159.52" startY="77.92" endX="161.55" endY="82.49"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="167.3" startY="74.69" endX="168.38" endY="77.49"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="175.25" startY="71.88" endX="176.79" endY="76.64"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="183.33" startY="69.49" endX="184.11" endY="72.38"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="191.53" startY="67.52" endX="192.57" endY="72.41"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="199.81" startY="65.98" endX="200.28" endY="68.95"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="208.17" startY="64.88" endX="208.69" endY="69.85"><Stroke color="#8CFFFFFF" thickness="1.1" cap="ROUND"/></Line>
+<Line startX="216.57" startY="64.22" endX="216.73" endY="67.22"><Stroke color="#40FFFFFF" thickness="1.1" cap="ROUND"/></Line>
 </PartDraw>
-<Group name="g_58" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_52" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.2" interpolation="EASE_IN_OUT"/>
-<Group name="g_59" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="0"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">00</Font></Text>
+<PartText x="208" y="79" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">00</Font></Text>
 </PartText>
-</Group>
-<Group name="g_60" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="30"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">05</Font></Text>
+<PartText x="196" y="72" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 0 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">00</Font></Text>
 </PartText>
-</Group>
-<Group name="g_61" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="60"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">10</Font></Text>
+<PartText x="276" y="98" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">05</Font></Text>
 </PartText>
-</Group>
-<Group name="g_62" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="90"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">15</Font></Text>
+<PartText x="264" y="90" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 5 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">05</Font></Text>
 </PartText>
-</Group>
-<Group name="g_63" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="120"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">20</Font></Text>
+<PartText x="326" y="147" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">10</Font></Text>
 </PartText>
-</Group>
-<Group name="g_64" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="150"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">25</Font></Text>
+<PartText x="313" y="140" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 10 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">10</Font></Text>
 </PartText>
-</Group>
-<Group name="g_65" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="180"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">30</Font></Text>
+<PartText x="344" y="215" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">15</Font></Text>
 </PartText>
-</Group>
-<Group name="g_66" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="210"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">35</Font></Text>
+<PartText x="332" y="208" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 15 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">15</Font></Text>
 </PartText>
-</Group>
-<Group name="g_67" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="240"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">40</Font></Text>
+<PartText x="326" y="283" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">20</Font></Text>
 </PartText>
-</Group>
-<Group name="g_68" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="270"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">45</Font></Text>
+<PartText x="313" y="276" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 20 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">20</Font></Text>
 </PartText>
-</Group>
-<Group name="g_69" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="300"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">50</Font></Text>
+<PartText x="276" y="333" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">25</Font></Text>
 </PartText>
-</Group>
-<Group name="g_70" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="330"/>
-<PartText x="201" y="68" width="48" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="99 + 121 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 5, 0, 1)"/>
-<Text align="CENTER"><Font family="geistmono_medium" size="15" color="#FFFFFFFF">55</Font></Text>
+<PartText x="264" y="326" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 25 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">25</Font></Text>
 </PartText>
-</Group>
+<PartText x="208" y="351" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">30</Font></Text>
+</PartText>
+<PartText x="196" y="344" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 30 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">30</Font></Text>
+</PartText>
+<PartText x="140" y="333" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">35</Font></Text>
+</PartText>
+<PartText x="128" y="326" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 35 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">35</Font></Text>
+</PartText>
+<PartText x="90" y="283" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">40</Font></Text>
+</PartText>
+<PartText x="78" y="276" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 40 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">40</Font></Text>
+</PartText>
+<PartText x="72" y="215" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">45</Font></Text>
+</PartText>
+<PartText x="60" y="208" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 45 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">45</Font></Text>
+</PartText>
+<PartText x="90" y="147" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">50</Font></Text>
+</PartText>
+<PartText x="78" y="140" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 50 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">50</Font></Text>
+</PartText>
+<PartText x="140" y="98" width="34" height="19" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="130 * (1 - clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 3.33, 0, 1))"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF">55</Font></Text>
+</PartText>
+<PartText x="128" y="90" width="59" height="34" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] + [SECOND_MILLISECOND] / 60) * 6"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([MINUTE] + [SECOND_MILLISECOND] / 60) - 55 + 90) % 60 - 30) / 3.33, 0, 1)"/>
+<Text align="CENTER"><Font family="geistmono_medium" size="21" color="#FFFFFFFF">55</Font></Text>
+</PartText>
 </Group>
 </Group>
 <Group name="hour_ring" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * -30"/>
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30 * -1"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Ellipse x="225" y="8.99" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="251.59" y="9.25" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="279.3" y="14.76" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="306.06" y="23.84" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="333" y="37.93" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="354.89" y="52.04" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="376.14" y="70.66" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="394.76" y="91.91" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="412.06" y="116.99" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="422.96" y="140.74" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="432.04" y="167.5" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="437.55" y="195.21" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="441" y="225" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="437.55" y="251.59" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="432.04" y="279.3" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="422.96" y="306.06" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="412.06" y="332.99" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="394.76" y="354.89" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="376.14" y="376.14" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="354.89" y="394.76" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="333" y="412.06" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="306.06" y="422.96" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="279.3" y="432.04" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="251.59" y="437.55" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="225" y="441" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="195.21" y="437.55" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="167.5" y="432.04" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="140.74" y="422.96" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="116.99" y="412.06" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="91.91" y="394.76" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="70.66" y="376.14" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="52.04" y="354.89" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="37.93" y="333" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="23.84" y="306.06" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="14.76" y="279.3" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="9.25" y="251.59" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="8.99" y="225" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="9.25" y="195.21" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="14.76" y="167.5" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="23.84" y="140.74" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="37.93" y="116.99" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="52.04" y="91.91" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="70.66" y="70.66" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="91.91" y="52.04" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="116.99" y="37.93" width="0.01" height="0.01"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="140.74" y="23.84" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="167.5" y="14.76" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="195.21" y="9.25" width="3.2" height="3.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.4" interpolation="EASE_IN_OUT"/>
+<Ellipse x="222.9" y="8.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="233.33" y="10.2" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="242.65" y="10.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="251.93" y="11.83" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="261.16" y="13.25" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="270.32" y="15.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="279.39" y="17.29" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="288.35" y="19.9" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="297.19" y="22.91" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="305.89" y="26.29" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="314.44" y="30.05" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="322.81" y="34.18" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="329.9" y="37.57" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="338.98" y="43.51" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="346.75" y="48.7" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="354.27" y="54.22" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="361.56" y="60.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="368.58" y="66.22" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="375.32" y="72.68" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="381.78" y="79.42" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="387.93" y="86.44" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="393.78" y="93.73" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="399.3" y="101.25" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="404.49" y="109.02" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="408.23" y="115.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="413.82" y="125.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="417.95" y="133.56" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="421.71" y="142.11" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="425.09" y="150.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="428.1" y="159.65" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="430.71" y="168.61" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="432.93" y="177.68" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="434.75" y="186.84" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="436.17" y="196.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="437.19" y="205.35" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="437.8" y="214.67" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="436.9" y="222.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="437.8" y="233.33" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="437.19" y="242.65" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="436.17" y="251.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="434.75" y="261.16" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="432.93" y="270.32" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="430.71" y="279.39" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="428.1" y="288.35" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="425.09" y="297.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="421.71" y="305.89" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="417.95" y="314.44" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="413.82" y="322.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="408.23" y="329.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="404.49" y="338.98" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="399.3" y="346.75" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="393.78" y="354.27" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="387.93" y="361.56" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="381.78" y="368.58" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="375.32" y="375.32" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="368.58" y="381.78" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="361.56" y="387.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="354.27" y="393.78" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="346.75" y="399.3" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="338.98" y="404.49" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="329.9" y="408.23" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="322.81" y="413.82" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="314.44" y="417.95" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="305.89" y="421.71" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="297.19" y="425.09" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="288.35" y="428.1" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="279.39" y="430.71" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="270.32" y="432.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="261.16" y="434.75" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="251.93" y="436.17" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="242.65" y="437.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="233.33" y="437.8" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="222.9" y="436.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="214.67" y="437.8" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="205.35" y="437.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="196.07" y="436.17" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="186.84" y="434.75" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="177.68" y="432.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="168.61" y="430.71" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="159.65" y="428.1" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="150.81" y="425.09" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="142.11" y="421.71" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="133.56" y="417.95" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="125.19" y="413.82" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="115.9" y="408.23" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="109.02" y="404.49" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="101.25" y="399.3" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="93.73" y="393.78" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="86.44" y="387.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="79.42" y="381.78" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="72.68" y="375.32" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="66.22" y="368.58" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="60.07" y="361.56" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="54.22" y="354.27" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="48.7" y="346.75" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="43.51" y="338.98" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="37.57" y="329.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="34.18" y="322.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="30.05" y="314.44" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="26.29" y="305.89" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="22.91" y="297.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="19.9" y="288.35" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="17.29" y="279.39" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="15.07" y="270.32" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="13.25" y="261.16" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="11.83" y="251.93" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="10.81" y="242.65" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="10.2" y="233.33" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="8.9" y="222.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="10.2" y="214.67" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="10.81" y="205.35" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="11.83" y="196.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="13.25" y="186.84" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="15.07" y="177.68" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="17.29" y="168.61" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="19.9" y="159.65" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="22.91" y="150.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="26.29" y="142.11" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="30.05" y="133.56" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="34.18" y="125.19" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="37.57" y="115.9" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="43.51" y="109.02" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="48.7" y="101.25" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="54.22" y="93.73" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="60.07" y="86.44" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="66.22" y="79.42" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="72.68" y="72.68" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="79.42" y="66.22" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="86.44" y="60.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="93.73" y="54.22" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="101.25" y="48.7" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="109.02" y="43.51" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="115.9" y="37.57" width="4.2" height="4.2"><Fill color="#CCFFFFFF"/></Ellipse>
+<Ellipse x="125.19" y="34.18" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="133.56" y="30.05" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="142.11" y="26.29" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="150.81" y="22.91" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="159.65" y="19.9" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="168.61" y="17.29" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="177.68" y="15.07" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="186.84" y="13.25" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="196.07" y="11.83" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="205.35" y="10.81" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
+<Ellipse x="214.67" y="10.2" width="2" height="2"><Fill color="#4DFFFFFF"/></Ellipse>
 </PartDraw>
-<Group name="g_71" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="200" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Group name="g_72" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="0"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">12</Font></Text>
+<Group name="g_53" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="210" duration="0.4" startOffset="0.4" interpolation="EASE_IN_OUT"/>
+<PartText x="194" y="21" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">12</Font></Text>
 </PartText>
-</Group>
-<Group name="g_73" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="30"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">1</Font></Text>
+<PartText x="180" y="13" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 0 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">12</Font></Text>
 </PartText>
-</Group>
-<Group name="g_74" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="60"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">2</Font></Text>
+<PartText x="287" y="46" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">1</Font></Text>
 </PartText>
-</Group>
-<Group name="g_75" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="90"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">3</Font></Text>
+<PartText x="273" y="38" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 1 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">1</Font></Text>
 </PartText>
-</Group>
-<Group name="g_76" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="120"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">4</Font></Text>
+<PartText x="355" y="114" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">2</Font></Text>
 </PartText>
-</Group>
-<Group name="g_77" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="150"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">5</Font></Text>
+<PartText x="341" y="106" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 2 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">2</Font></Text>
 </PartText>
-</Group>
-<Group name="g_78" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="180"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">6</Font></Text>
+<PartText x="380" y="207" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">3</Font></Text>
 </PartText>
-</Group>
-<Group name="g_79" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="210"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">7</Font></Text>
+<PartText x="366" y="199" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 3 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">3</Font></Text>
 </PartText>
-</Group>
-<Group name="g_80" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="240"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">8</Font></Text>
+<PartText x="355" y="300" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">4</Font></Text>
 </PartText>
-</Group>
-<Group name="g_81" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="270"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">9</Font></Text>
+<PartText x="341" y="292" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 4 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">4</Font></Text>
 </PartText>
-</Group>
-<Group name="g_82" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="300"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">10</Font></Text>
+<PartText x="287" y="368" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">5</Font></Text>
 </PartText>
-</Group>
-<Group name="g_83" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="330"/>
-<PartText x="201" y="8" width="48" height="45" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="114 + 140 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 1, 0, 1)"/>
-<Text align="CENTER"><Font family="geistpixel_circle" size="30" color="#FFFFFFFF">11</Font></Text>
+<PartText x="273" y="360" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 5 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">5</Font></Text>
 </PartText>
-</Group>
+<PartText x="194" y="393" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">6</Font></Text>
+</PartText>
+<PartText x="180" y="385" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 6 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">6</Font></Text>
+</PartText>
+<PartText x="101" y="368" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">7</Font></Text>
+</PartText>
+<PartText x="87" y="360" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 7 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">7</Font></Text>
+</PartText>
+<PartText x="33" y="300" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">8</Font></Text>
+</PartText>
+<PartText x="19" y="292" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 8 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">8</Font></Text>
+</PartText>
+<PartText x="8" y="207" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">9</Font></Text>
+</PartText>
+<PartText x="-6" y="199" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 9 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">9</Font></Text>
+</PartText>
+<PartText x="33" y="114" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">10</Font></Text>
+</PartText>
+<PartText x="19" y="106" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 10 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">10</Font></Text>
+</PartText>
+<PartText x="101" y="46" width="62" height="35" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="150 * (1 - clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 0.67, 0, 1))"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="22" color="#FFFFFFFF">11</Font></Text>
+</PartText>
+<PartText x="87" y="38" width="90" height="51" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30"/>
+<Transform target="alpha" value="255 * clamp(1 - abs((([HOUR_0_11] + [MINUTE] / 60) - 11 + 18) % 12 - 6) / 0.67, 0, 1)"/>
+<Text align="CENTER"><Font family="geistpixel_circle" size="32" color="#FFFFFFFF">11</Font></Text>
+</PartText>
 </Group>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="140" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/>
-<RoundRectangle x="193" y="8" width="64" height="128" cornerRadiusX="32" cornerRadiusY="32"><Stroke color="#FFFFFFFF" thickness="1.8"/></RoundRectangle>
+<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.15" interpolation="EASE_IN_OUT"/>
+<RoundRectangle x="191" y="6" width="68" height="136" cornerRadiusX="34" cornerRadiusY="34"><Fill color="#14FFFFFF"/></RoundRectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.55" interpolation="EASE_IN_OUT"/>
+<RoundRectangle x="191" y="6" width="68" height="136" cornerRadiusX="34" cornerRadiusY="34"><Stroke color="#FFFFFFFF" thickness="1.6"/></RoundRectangle>
 </PartDraw>
 <BooleanConfiguration id="aod_accent">
 <BooleanOption id="TRUE">
-<Group name="g_84" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_54" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Line startX="225" startY="6" endX="225" endY="138"><Stroke color="[CONFIGURATION.accent.0]" thickness="1.6" cap="BUTT"/></Line>
-<Ellipse x="221.5" y="0.5" width="7" height="7"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
+<Line startX="184" startY="11" endX="192" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="11" endX="266" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="184" startY="64" endX="192" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="64" endX="266" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="184" startY="112" endX="192" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="112" endX="266" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Ellipse x="222" y="0" width="6" height="6"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
 </PartDraw>
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g_85" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_55" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/>
-<Line startX="225" startY="6" endX="225" endY="138"><Stroke color="[CONFIGURATION.accent.0]" thickness="1.6" cap="BUTT"/></Line>
-<Ellipse x="221.5" y="0.5" width="7" height="7"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
-</PartDraw>
-<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="0">
-<Variant mode="AMBIENT" target="alpha" value="180" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/>
-<Line startX="225" startY="6" endX="225" endY="138"><Stroke color="#FFFFFFFF" thickness="1.2" cap="BUTT"/></Line>
+<Line startX="184" startY="11" endX="192" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="11" endX="266" endY="11"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="184" startY="64" endX="192" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="64" endX="266" endY="64"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="184" startY="112" endX="192" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Line startX="258" startY="112" endX="266" endY="112"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.2" cap="ROUND"/></Line>
+<Ellipse x="222" y="0" width="6" height="6"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
 </PartDraw>
 </Group>
 </BooleanOption>
 </BooleanConfiguration>
-<PartText x="165" y="169" width="120" height="18" pivotX="0.5" pivotY="0.5" alpha="200">
+<PartText x="165" y="163" width="120" height="18" pivotX="0.5" pivotY="0.5" alpha="200">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 <Launch target="CALENDAR"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF" letterSpacing="0.12"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text>
 </PartText>
-<ComplicationSlot slotId="0" name="slot_left" displayName="slot_left" x="137" y="199" width="84" height="46" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+<ComplicationSlot slotId="0" name="slot_left" displayName="slot_left" x="145" y="195" width="76" height="46" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" primaryProvider="app.moneytap/app.moneytap.wear.complications.TodayComplication" primaryProviderType="RANGED_VALUE"/>
-<BoundingRoundBox x="0" y="0" width="84" height="46" cornerRadius="23"/>
+<BoundingRoundBox x="0" y="0" width="76" height="46" cornerRadius="23"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="84" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="76" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="26" width="84" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="26" width="76" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartText x="0" y="0" width="84" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="76" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="26" width="84" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="26" width="76" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
-<PartDraw x="0" y="0" width="84" height="52" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="42" centerY="949" width="1800" height="1800" startAngle="-1.71" endAngle="1.71"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
-<Arc centerX="42" centerY="949" width="1800" height="1800" startAngle="-1.71" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-1.71 + 3.42 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<PartDraw x="0" y="0" width="76" height="52" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="38" centerY="949" width="1800" height="1800" startAngle="-1.55" endAngle="1.55"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
+<Arc centerX="38" centerY="949" width="1800" height="1800" startAngle="-1.55" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-1.55 + 3.1 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="120" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
-<ComplicationSlot slotId="1" name="slot_right" displayName="slot_right" x="229" y="199" width="84" height="46" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+<ComplicationSlot slotId="1" name="slot_right" displayName="slot_right" x="229" y="195" width="76" height="46" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" primaryProvider="com.craftonwrist/com.craftonwrist.PendingComplication" primaryProviderType="SHORT_TEXT"/>
-<BoundingRoundBox x="0" y="0" width="84" height="46" cornerRadius="23"/>
+<BoundingRoundBox x="0" y="0" width="76" height="46" cornerRadius="23"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="84" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="76" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="26" width="84" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="26" width="76" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartText x="0" y="0" width="84" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="76" height="28" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="26" width="84" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="26" width="76" height="18" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
-<PartDraw x="0" y="0" width="84" height="52" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="42" centerY="949" width="1800" height="1800" startAngle="-1.71" endAngle="1.71"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
-<Arc centerX="42" centerY="949" width="1800" height="1800" startAngle="-1.71" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-1.71 + 3.42 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<PartDraw x="0" y="0" width="76" height="52" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="38" centerY="949" width="1800" height="1800" startAngle="-1.55" endAngle="1.55"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
+<Arc centerX="38" centerY="949" width="1800" height="1800" startAngle="-1.55" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-1.55 + 3.1 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="120" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
-<ComplicationSlot slotId="2" name="slot_bottom" displayName="slot_bottom" x="165" y="259" width="120" height="40" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+<ComplicationSlot slotId="2" name="slot_bottom" displayName="slot_bottom" x="170" y="251" width="110" height="40" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT" primaryProvider="app.structuredonwrist/app.structuredonwrist.NextTaskComplication" primaryProviderType="SHORT_TEXT"/>
-<BoundingRoundBox x="0" y="0" width="120" height="40" cornerRadius="20"/>
+<BoundingRoundBox x="0" y="0" width="110" height="40" cornerRadius="20"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="120" height="24" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="110" height="24" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="22" width="120" height="16" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="22" width="110" height="16" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartText x="0" y="0" width="120" height="24" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="110" height="24" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="22" width="120" height="16" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="22" width="110" height="16" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
-<PartDraw x="0" y="0" width="120" height="46" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="60" centerY="943" width="1800" height="1800" startAngle="-2.44" endAngle="2.44"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
-<Arc centerX="60" centerY="943" width="1800" height="1800" startAngle="-2.44" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-2.44 + 4.89 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<PartDraw x="0" y="0" width="110" height="46" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="55" centerY="943" width="1800" height="1800" startAngle="-2.24" endAngle="2.24"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
+<Arc centerX="55" centerY="943" width="1800" height="1800" startAngle="-2.24" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-2.24 + 4.48 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="120" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>

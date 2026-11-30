@@ -713,71 +713,93 @@ def accent_dot(nodes_on, nodes_off_amb):
 # three concentric rings gliding under a fixed loupe at 12 o'clock.
 # =====================================================================
 def dial(res):
-    texture(os.path.join(res, "dial_texture.png"), paint_dot_field(96, 9, 1.7, 30, 12))
+    texture(os.path.join(res, "dial_texture.png"), paint_dot_field(88, 9, 1.7, 34, 10))
 
-    def ring(r, labels, family, size, alpha, ticks, rot, name, amb_labels, pos=None):
-        """pos: (expr, fn, units per turn) for the ring's reading; labels near the loupe light up."""
-        parts = []
-        for k, txt in labels:
-            a = alpha
-            if pos:
-                expr, fn, per = pos
-                u = k / 360 * per
-                a = Dyn("%d + %d * clamp(1 - abs((%s - %s + %s) %% %s - %s) / %s, 0, 1)" % (
-                    alpha * 0.45, alpha * 0.55, expr, fmt(u), fmt(per * 1.5), fmt(per), fmt(per / 2), fmt(per / 12)),
-                    lambda st, u=u, fn=fn, per=per: alpha * 0.45 + alpha * 0.55 * max(0, min(1, 1 - abs(
-                        (fn(st) - u + per * 1.5) % per - per / 2) / (per / 12))))
-            parts.append(Group([Text(C - 24, C - r - size * 0.75, 48, size * 1.5, family, size, Txt(txt), alpha=a)],
-                               angle=const_angle(k)))
-        return Group([Draw(ticks, amb=0), Group(parts, amb=amb_labels)], name=name, angle=rot)
+    def near(pos, k, per, width):
+        """0..1: how close label value k is to the loupe (12 o'clock) on a ring of `per` units."""
+        expr, fn = pos
+        e = "clamp(1 - abs((%s - %s + %s) %% %s - %s) / %s, 0, 1)" % (
+            expr, fmt(k), fmt(per * 1.5), fmt(per), fmt(per / 2), fmt(width))
+        f = lambda st: max(0.0, min(1.0, 1 - abs((fn(st) - k + per * 1.5) % per - per / 2) / width))
+        return e, f
 
-    hour_rot = Transform("angle", Dyn("([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * -30",
-                                      lambda st: -(st["h11"] + st["m"] / 60 + st["sms"] / 3600) * 30))
-    min_rot = Transform("angle", Dyn("([MINUTE] + [SECOND_MILLISECOND] / 60) * -6",
-                                     lambda st: -(st["m"] + st["sms"] / 60) * 6))
-    sec_rot = Transform("angle", Dyn("[SECOND_MILLISECOND] * -6", lambda st: -st["sms"] * 6))
+    def ring(name, r, values, per, pos, rot_expr, rot_fn, small, big, ticks, amb_labels):
+        """A rotating ring whose labels stay upright (counter-rotated, like Orbit) and swell to `big`
+        size as they pass under the loupe. small/big: (family, size, max alpha)."""
+        rot = Transform("angle", Dyn("%s * -1" % rot_expr, lambda st: -rot_fn(st)))
+        up = lambda: Transform("angle", Dyn(rot_expr, rot_fn))
+        labels = []
+        for k, txt in values:
+            ang = k / per * 360
+            x, y = ring_xy(r, ang)
+            e, f = near(pos, k, per, per / 18)
+            sf, ss, sa = small
+            bf, bs, ba = big
+            labels.append(Text(x - ss * 1.4, y - ss * 0.8, ss * 2.8, ss * 1.6, sf, ss, Txt(txt),
+                               alpha=Dyn("%d * (1 - %s)" % (sa, e), lambda st, f=f: sa * (1 - f(st))), angle=up()))
+            labels.append(Text(x - bs * 1.4, y - bs * 0.8, bs * 2.8, bs * 1.6, bf, bs, Txt(txt),
+                               alpha=Dyn("%d * %s" % (ba, e), lambda st, f=f: ba * f(st)), angle=up()))
+        return Group([Draw(ticks, amb=0), Group(labels, amb=amb_labels)], name=name, angle=rot)
 
-    hticks = []
-    for i in range(48):
-        x, y = ring_xy(216, i * 7.5)
-        hticks.append(Circle(x, y, 3.2 if i % 4 else 0.01, fill="#66FFFFFF"))
-    hpos = ("([HOUR_0_11] + [MINUTE] / 60)", lambda st: st["h11"] + st["m"] / 60, 12)
-    mpos = ("([MINUTE] + [SECOND_MILLISECOND] / 60)", lambda st: st["m"] + st["sms"] / 60, 60)
-    spos = ("[SECOND_MILLISECOND]", lambda st: st["sms"], 60)
-    hours = ring(194, [(k * 30, "%d" % (k or 12)) for k in range(12)], "geistpixel_circle", 30, 255, hticks,
-                 hour_rot, "hour_ring", 200, hpos)
+    hpos = ("([HOUR_0_11] + [MINUTE] / 60)", lambda st: st["h11"] + st["m"] / 60)
+    mpos = ("([MINUTE] + [SECOND_MILLISECOND] / 60)", lambda st: st["m"] + st["sms"] / 60)
+    spos = ("[SECOND_MILLISECOND]", lambda st: st["sms"])
+
+    # Hours: dotted outer track, Geist Pixel numerals.
+    hticks = [Circle(*ring_xy(214, i * 2.5), 2.0 if i % 12 else 4.2, fill="#4DFFFFFF" if i % 12 else "#CCFFFFFF")
+              for i in range(144)]
+    hours = ring("hour_ring", 186, [(k, "%d" % (k or 12)) for k in range(12)], 12, hpos,
+                 "([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * 30",
+                 lambda st: (st["h11"] + st["m"] / 60 + st["sms"] / 3600) * 30,
+                 ("geistpixel_circle", 22, 150), ("geistpixel_circle", 32, 255), hticks, 210)
+    # Minutes: fine tick track (majors every 5), mono numerals.
     mticks = []
-    for i in range(60):
-        x1, y1 = ring_xy(170, i * 6)
-        x2, y2 = ring_xy(166 if i % 5 else 162, i * 6)
-        mticks.append(Line(x1, y1, x2, y2, WHITE if i % 5 == 0 else "#80FFFFFF", 2 if i % 5 == 0 else 1.2))
-    minutes = ring(146, [(k * 30, "%02d" % (k * 5)) for k in range(12)], "geistmono_medium", 15, 220, mticks,
-                   min_rot, "minute_ring", 150, mpos)
-    sticks = [Circle(*ring_xy(116, i * 6), 2.4 if i % 5 else 3.4, fill="#8CFFFFFF" if i % 5 else WHITE) for i in range(60)]
-    seconds = ring(102, [(k * 60, "%02d" % (k * 10)) for k in range(6)], "geistmono_medium", 10, 150, sticks,
-                   sec_rot, "second_ring", 0, spos)
+    for i in range(120):
+        ang = i * 3
+        major, mid = i % 10 == 0, i % 2 == 0
+        x1, y1 = ring_xy(161, ang)
+        x2, y2 = ring_xy(161 - (9 if major else 5 if mid else 3), ang)
+        mticks.append(Line(x1, y1, x2, y2, WHITE if major else "#8CFFFFFF" if mid else "#40FFFFFF",
+                           1.8 if major else 1.1))
+    minutes = ring("minute_ring", 136, [(k * 5, "%02d" % (k * 5)) for k in range(12)], 60, mpos,
+                   "([MINUTE] + [SECOND_MILLISECOND] / 60) * 6", lambda st: (st["m"] + st["sms"] / 60) * 6,
+                   ("geistmono_medium", 12, 130), ("geistmono_medium", 21, 255), mticks, 150)
+    # Seconds: a ring of dots, every fifth one brighter; labels every 10 s.
+    sticks = [Circle(*ring_xy(113, i * 6), 2.0 if i % 5 else 3.2, fill="#59FFFFFF" if i % 5 else "#D9FFFFFF")
+              for i in range(60)]
+    seconds = ring("second_ring", 99, [(k * 10, "%02d" % (k * 10)) for k in range(6)], 60, spos,
+                   "[SECOND_MILLISECOND] * 6", lambda st: st["sms"] * 6,
+                   ("geistmono_medium", 9, 110), ("geistmono_medium", 13, 255), sticks, 0)
 
-    # Fixed loupe over 12 o'clock with the accent index line through it.
-    loupe = [RRect(C - 32, 8, 64, 128, 32, stroke=WHITE, sw=1.8)]
-    index = [Line(C, 6, C, 138, ACCENT, 1.6, "BUTT"), Circle(C, 4, 7, fill=ACCENT)]
-    date = Text(C - 60, C - 56, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=200, amb=150, spacing=0.12,
+    hair = Draw([Circle(C, C, 2 * 168, stroke="#1FFFFFFF", sw=1), Circle(C, C, 2 * 124, stroke="#1FFFFFFF", sw=1)],
+                amb=0)
+    # The loupe: a tinted glass capsule over 12 o'clock, accent index ticks at each ring's edge.
+    lx, lw, ly, lh = C - 34, 68, 6, 136
+    glass = Draw([RRect(lx, ly, lw, lh, 34, fill="#14FFFFFF")], amb=0)
+    rim = Draw([RRect(lx, ly, lw, lh, 34, stroke=WHITE, sw=1.6)], amb=150)
+    idx = []
+    for rr in (214, 161, 113):
+        y = C - rr
+        idx += [Line(lx - 7, y, lx + 1, y, ACCENT, 2.2), Line(lx + lw - 1, y, lx + lw + 7, y, ACCENT, 2.2)]
+    idx.append(Circle(C, 3, 6, fill=ACCENT))
+    index = accent_dot([Draw(idx)], [Draw(idx, amb=0)])
+
+    date = Text(C - 60, C - 62, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=200, amb=150, spacing=0.12,
                 launch="CALENDAR")
     slots = [
-        box_slot(0, "slot_left", C - 88, C - 26, 84, 46, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT", "SHORT_TEXT",
+        box_slot(0, "slot_left", C - 80, C - 30, 76, 46, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT", "SHORT_TEXT",
                  value_size=17, amb=120),
-        box_slot(1, "slot_right", C + 4, C - 26, 84, 46, CRAFT_PENDING, "SHORT_TEXT", "WATCH_BATTERY",
+        box_slot(1, "slot_right", C + 4, C - 30, 76, 46, CRAFT_PENDING, "SHORT_TEXT", "WATCH_BATTERY",
                  "RANGED_VALUE", value_size=17, amb=120),
-        box_slot(2, "slot_bottom", C - 60, C + 34, 120, 40, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT",
+        box_slot(2, "slot_bottom", C - 55, C + 26, 110, 40, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT",
                  "SHORT_TEXT", value_size=14, amb=120),
     ]
     nodes = [
         Image("dial_texture", os.path.join(res, "dial_texture.png"), amb=0),
-        seconds, minutes, hours,
-        Draw(loupe, amb=140),
-        accent_dot([Draw(index)], [Draw(index, amb=0), Draw([Line(C, 6, C, 138, WHITE, 1.2, "BUTT")], alpha=0, amb=180)]),
-        date, *slots,
+        hair, seconds, minutes, hours, glass, rim, index, date, *slots,
     ]
-    for n, off in zip(nodes, [0.0, 0.0, 0.2, 0.35, 0.5, 0.5, 0.3, 0.3, 0.3, 0.3]):
+    # Power-down: texture and seconds go first, then minute ticks, then hours settle; loupe stays.
+    for n, off in zip(nodes, [0.0, 0.05, 0.0, 0.2, 0.4, 0.15, 0.55, 0.5, 0.3, 0.3, 0.3, 0.3]):
         stagger(n, off)
     configs = [color_config("accent", "accent_label", ACCENTS), bool_config("aod_accent", "aod_accent_label")]
     return nodes, configs, FLAVORS_2
