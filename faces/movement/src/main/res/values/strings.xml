@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nothing Movement</string>
+    <string name="accent_label">Accent</string>
+    <string name="accent_red">Nothing red</string>
+    <string name="accent_orange">Signal orange</string>
+    <string name="accent_yellow">Glyph yellow</string>
+    <string name="accent_white">Mono white</string>
+    <string name="aod_accent_label">Accent in always-on</string>
+    <string name="ring_numbers_label">Seconds numbers</string>
+    <string name="twinkle_label">Star flares</string>
+    <string name="hero_label">Centre</string>
+    <string name="hero_moon">Moon</string>
+    <string name="hero_penguin">Penguin</string>
+    <string name="texture_label">Dot texture</string>
+    <string name="slot_top">Top</string>
+    <string name="slot_left">Left</string>
+    <string name="slot_right">Right</string>
+    <string name="slot_bottom">Bottom</string>
+    <string name="slot_lower_left">Lower left</string>
+    <string name="slot_lower_right">Lower right</string>
+    <string name="flavor_signal">Signal</string>
+    <string name="flavor_mono">Mono</string>
+    <string name="flavor_amber">Amber</string>
+    <string name="flavor_glyph">Glyph</string>
+</resources>

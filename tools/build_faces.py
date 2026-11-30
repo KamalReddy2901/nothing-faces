@@ -678,10 +678,278 @@ def matrix(res):
     return nodes, configs, flavors
 
 
+# =====================================================================
+# Shared bits for the analog family
+# =====================================================================
+def const_angle(deg):
+    return Transform("angle", Dyn(fmt(deg), lambda st, d=deg: d))
+
+
+def skeleton_hands(hour_len=104, min_len=166, hw=15, mw=12):
+    hour = Transform("angle", Dyn("([HOUR_0_11] + [MINUTE] / 60) * 30", lambda st: (st["h11"] + st["m"] / 60) * 30))
+    minute = Transform("angle", Dyn("([MINUTE] + [SECOND_MILLISECOND] / 60) * 6",
+                                    lambda st: (st["m"] + st["sms"] / 60) * 6))
+    return [
+        Draw([RRect(C - hw / 2, C - hour_len, hw, hour_len + 16, hw / 2, stroke=WHITE, sw=2.6),
+              RRect(C - 2, C - hour_len + 8, 4, 28, 2, fill=WHITE)], angle=hour),
+        Draw([RRect(C - mw / 2, C - min_len, mw, min_len + 18, mw / 2, stroke=WHITE, sw=2.4),
+              RRect(C - 1.8, C - min_len + 8, 3.6, 34, 1.8, fill=WHITE)], angle=minute),
+    ]
+
+
+DATE_TXT = Txt("%s %s", [Dyn("[DAY_OF_WEEK_S]", lambda st: st["dow_s"]), Dyn("[DAY]", lambda st: st["day"])],
+               upper=True)
+FLAVORS_2 = [("0", "flavor_signal", [("accent", "0"), ("aod_accent", "TRUE")]),
+             ("1", "flavor_mono", [("accent", "3"), ("aod_accent", "FALSE")]),
+             ("2", "flavor_amber", [("accent", "1"), ("aod_accent", "TRUE")])]
+
+
+def accent_dot(nodes_on, nodes_off_amb):
+    return BoolConfig("aod_accent", nodes_on, nodes_off_amb)
+
+
+# =====================================================================
+# DIAL - the dials turn, the index stays. Hours, minutes and seconds are
+# three concentric rings gliding under a fixed loupe at 12 o'clock.
+# =====================================================================
+def dial(res):
+    texture(os.path.join(res, "dial_texture.png"), paint_dot_field(96, 9, 1.7, 30, 12))
+
+    def ring(r, labels, family, size, alpha, ticks, rot, name, amb_labels, pos=None):
+        """pos: (expr, fn, units per turn) for the ring's reading; labels near the loupe light up."""
+        parts = []
+        for k, txt in labels:
+            a = alpha
+            if pos:
+                expr, fn, per = pos
+                u = k / 360 * per
+                a = Dyn("%d + %d * clamp(1 - abs((%s - %s + %s) %% %s - %s) / %s, 0, 1)" % (
+                    alpha * 0.45, alpha * 0.55, expr, fmt(u), fmt(per * 1.5), fmt(per), fmt(per / 2), fmt(per / 12)),
+                    lambda st, u=u, fn=fn, per=per: alpha * 0.45 + alpha * 0.55 * max(0, min(1, 1 - abs(
+                        (fn(st) - u + per * 1.5) % per - per / 2) / (per / 12))))
+            parts.append(Group([Text(C - 24, C - r - size * 0.75, 48, size * 1.5, family, size, Txt(txt), alpha=a)],
+                               angle=const_angle(k)))
+        return Group([Draw(ticks, amb=0), Group(parts, amb=amb_labels)], name=name, angle=rot)
+
+    hour_rot = Transform("angle", Dyn("([HOUR_0_11] + [MINUTE] / 60 + [SECOND] / 3600) * -30",
+                                      lambda st: -(st["h11"] + st["m"] / 60 + st["sms"] / 3600) * 30))
+    min_rot = Transform("angle", Dyn("([MINUTE] + [SECOND_MILLISECOND] / 60) * -6",
+                                     lambda st: -(st["m"] + st["sms"] / 60) * 6))
+    sec_rot = Transform("angle", Dyn("[SECOND_MILLISECOND] * -6", lambda st: -st["sms"] * 6))
+
+    hticks = []
+    for i in range(48):
+        x, y = ring_xy(216, i * 7.5)
+        hticks.append(Circle(x, y, 3.2 if i % 4 else 0.01, fill="#66FFFFFF"))
+    hpos = ("([HOUR_0_11] + [MINUTE] / 60)", lambda st: st["h11"] + st["m"] / 60, 12)
+    mpos = ("([MINUTE] + [SECOND_MILLISECOND] / 60)", lambda st: st["m"] + st["sms"] / 60, 60)
+    spos = ("[SECOND_MILLISECOND]", lambda st: st["sms"], 60)
+    hours = ring(194, [(k * 30, "%d" % (k or 12)) for k in range(12)], "geistpixel_circle", 30, 255, hticks,
+                 hour_rot, "hour_ring", 200, hpos)
+    mticks = []
+    for i in range(60):
+        x1, y1 = ring_xy(170, i * 6)
+        x2, y2 = ring_xy(166 if i % 5 else 162, i * 6)
+        mticks.append(Line(x1, y1, x2, y2, WHITE if i % 5 == 0 else "#80FFFFFF", 2 if i % 5 == 0 else 1.2))
+    minutes = ring(146, [(k * 30, "%02d" % (k * 5)) for k in range(12)], "geistmono_medium", 15, 220, mticks,
+                   min_rot, "minute_ring", 150, mpos)
+    sticks = [Circle(*ring_xy(116, i * 6), 2.4 if i % 5 else 3.4, fill="#8CFFFFFF" if i % 5 else WHITE) for i in range(60)]
+    seconds = ring(102, [(k * 60, "%02d" % (k * 10)) for k in range(6)], "geistmono_medium", 10, 150, sticks,
+                   sec_rot, "second_ring", 0, spos)
+
+    # Fixed loupe over 12 o'clock with the accent index line through it.
+    loupe = [RRect(C - 32, 8, 64, 128, 32, stroke=WHITE, sw=1.8)]
+    index = [Line(C, 6, C, 138, ACCENT, 1.6, "BUTT"), Circle(C, 4, 7, fill=ACCENT)]
+    date = Text(C - 60, C - 56, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=200, amb=150, spacing=0.12,
+                launch="CALENDAR")
+    slots = [
+        box_slot(0, "slot_left", C - 88, C - 26, 84, 46, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT", "SHORT_TEXT",
+                 value_size=17, amb=120),
+        box_slot(1, "slot_right", C + 4, C - 26, 84, 46, CRAFT_PENDING, "SHORT_TEXT", "WATCH_BATTERY",
+                 "RANGED_VALUE", value_size=17, amb=120),
+        box_slot(2, "slot_bottom", C - 60, C + 34, 120, 40, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT",
+                 "SHORT_TEXT", value_size=14, amb=120),
+    ]
+    nodes = [
+        Image("dial_texture", os.path.join(res, "dial_texture.png"), amb=0),
+        seconds, minutes, hours,
+        Draw(loupe, amb=140),
+        accent_dot([Draw(index)], [Draw(index, amb=0), Draw([Line(C, 6, C, 138, WHITE, 1.2, "BUTT")], alpha=0, amb=180)]),
+        date, *slots,
+    ]
+    for n, off in zip(nodes, [0.0, 0.0, 0.2, 0.35, 0.5, 0.5, 0.3, 0.3, 0.3, 0.3]):
+        stagger(n, off)
+    configs = [color_config("accent", "accent_label", ACCENTS), bool_config("aod_accent", "aod_accent_label")]
+    return nodes, configs, FLAVORS_2
+
+
+# =====================================================================
+# GLOW - a Glyph-light analog: hands are lines of glowing dots, the
+# seconds are a comet on a ring of ghost dots, Glyph strips for data.
+# =====================================================================
+def glow(res):
+    R = 206
+    # Ghost ring; a light sweep runs round it in the first second of every minute.
+    ring = []
+    for k in range(60):
+        x, y = ring_xy(R, k * 6)
+        base = 70 if k % 5 == 0 else 34
+        sweep = Dyn("%d + 185 * clamp(1 - abs([SECOND_MILLISECOND] * 60 - %d) / 5, 0, 1)" % (base, k),
+                    lambda st, b=base, k=k: b + 185 * max(0, min(1, 1 - abs(st["sms"] * 60 - k) / 5)))
+        ring.append(dot(x, y, 6.5 if k % 5 == 0 else 4.6, alpha=sweep))
+    hour_dots = Group([dot(*ring_xy(R, k * 30), 6.5, alpha=110) for k in range(12)], alpha=0, amb=255)
+
+    comet = [Circle(C, C - R, 12, fill=ACCENT)]
+    for i in range(1, 16):
+        x, y = ring_xy(R, -i * 2.6)
+        a = int(230 * (1 - i / 16) ** 1.6)
+        comet.append(Circle(x, y, max(3.0, 8.5 - i * 0.35), fill="#%02XFFFFFF" % a))
+    spin = Transform("angle", Dyn("[SECOND_MILLISECOND] * 6", lambda st: st["sms"] * 6))
+
+    def dot_hand(r0, r1, step, d, transform, name, amb):
+        halos, cores = [], []
+        r = r0
+        while r <= r1:
+            halos.append(Circle(C, C - r, d * 2.3, fill="#24FFFFFF"))
+            cores.append(Circle(C, C - r, d, fill=WHITE))
+            r += step
+        return Group([Draw(halos, amb=0), Draw(cores)], name=name, angle=transform, amb=amb)
+
+    hour = Transform("angle", Dyn("([HOUR_0_11] + [MINUTE] / 60) * 30", lambda st: (st["h11"] + st["m"] / 60) * 30))
+    minute = Transform("angle", Dyn("([MINUTE] + [SECOND_MILLISECOND] / 60) * 6",
+                                    lambda st: (st["m"] + st["sms"] / 60) * 6))
+
+    def strip(a0, a1, source, pyval, launch, label, lx):
+        track = Arc(C, C, 178, a0, a1, "#2EFFFFFF", 5)
+        frac = "clamp(%s, 0, 100) / 100" % source
+        fill = Arc(C, C, 178, a0, Dyn("%s + %s * %s" % (fmt(a0), fmt(a1 - a0), frac),
+                                      lambda st: a0 + (a1 - a0) * max(0, min(100, pyval(st))) / 100), WHITE, 5)
+        lbl = Text(lx, C - 8, 46, 16, "geist_medium", 9, Txt(label), alpha=150, spacing=0.12)
+        return Group([Draw([track]), Draw([fill]), lbl], amb=0, launch=launch)
+
+    nodes = [
+        Group(ring, name="ghost_ring", amb=0),
+        hour_dots,
+        Group([strip(232, 308, "[STEP_PERCENT]", lambda st: st["step_pct"], None, "STEP", 46),
+               strip(128, 52, "[BATTERY_PERCENT]", lambda st: st["battery"], "BATTERY_STATUS", "BATT", 358)],
+              name="strips", gyro=GYRO_BACK),
+        Text(C - 60, C + 66, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=190, amb=140, spacing=0.12,
+             launch="CALENDAR"),
+        box_slot(0, "slot_top", C - 60, 78, 120, 44, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT",
+                 value_size=15, amb=120),
+        box_slot(1, "slot_bottom", C - 50, 330, 100, 44, MONEY_TAP_TODAY, "RANGED_VALUE", "HEART_RATE",
+                 "SHORT_TEXT", value_size=17, amb=120),
+        dot_hand(22, 100, 12.5, 8, hour, "hour_hand", 255),
+        dot_hand(22, 172, 11.5, 6.5, minute, "minute_hand", 255),
+        Group([Draw(comet)], name="comet", angle=spin, amb=0),
+        Draw([Circle(C, C, 16, stroke=WHITE, sw=2)]),
+        accent_dot([Draw([Circle(C, C, 8, fill=ACCENT)])], [Draw([Circle(C, C, 8, fill=ACCENT)], amb=0)]),
+    ]
+    for n, off in zip(nodes, [0.0, 0.3, 0.1, 0.3, 0.35, 0.35, 0.55, 0.5, 0.0, 0.6, 0.6]):
+        stagger(n, off)
+    configs = [color_config("accent", "accent_label", ACCENTS), bool_config("aod_accent", "aod_accent_label")]
+    return nodes, configs, FLAVORS_2
+
+
+# =====================================================================
+# MOVEMENT - a skeleton dot movement: gears that really turn, a ticking
+# escape wheel, a swinging balance and a mainspring that is the battery.
+# =====================================================================
+def gear(cx, cy, r, rot, spokes=3, tooth=3.2, alpha_hex="B3", amb=0, extra=()):
+    pad = 8
+    w = 2 * r + 2 * pad
+    L = r + pad
+    n = max(10, int(2 * math.pi * r / 7.5))
+    col = "#%sFFFFFF" % alpha_hex
+    shapes = [Circle(L + r * math.sin(2 * math.pi * k / n), L - r * math.cos(2 * math.pi * k / n), tooth, fill=col)
+              for k in range(n)]
+    shapes.append(Circle(L, L, 2 * r - 9, stroke=col, sw=1.4))
+    for k in range(spokes):
+        a = 2 * math.pi * k / spokes
+        shapes.append(Line(L + 6 * math.sin(a), L - 6 * math.cos(a), L + (r - 6) * math.sin(a),
+                           L - (r - 6) * math.cos(a), col, 1.6))
+    shapes.append(Circle(L, L, 9, stroke=col, sw=1.6))
+    shapes += [s(L) for s in extra]
+    return Draw(shapes, cx - L, cy - L, w, w, angle=rot, amb=amb)
+
+
+def movement(res):
+    texture(os.path.join(res, "movement_ticks.png"), paint_ticks(219, 120, 5, 10, 13, 1.0, 2.6, 100, 255))
+    t = "[SECOND_MILLISECOND]"
+    centre_wheel = gear(C, C, 46, Transform("angle", Dyn("([MINUTE] + %s / 60) * 6" % t,
+                                                         lambda st: (st["m"] + st["sms"] / 60) * 6)), spokes=4)
+    # Small seconds on the fourth wheel: one turn a minute, accent pointer dot on its rim.
+    sec_extra = (lambda L: Circle(L, L - 30, 7, fill=ACCENT),)
+    fourth = gear(C - 72, C + 26, 30, Transform("angle", Dyn("%s * -6" % t, lambda st: -st["sms"] * 6)), spokes=3,
+                  extra=sec_extra, alpha_hex="CC")
+    third = gear(C - 34, C - 62, 24, Transform("angle", Dyn("([MINUTE] * 60 + %s) * -0.6" % t,
+                                                            lambda st: -(st["m"] * 60 + st["sms"]) * 0.6)), spokes=3)
+    escape = gear(C + 54, C + 58, 18, Transform("angle", Dyn("floor(%s * 5) * 7.2" % t,
+                                                             lambda st: math.floor(st["sms"] * 5) * 7.2)),
+                  spokes=5, tooth=2.8)
+    # Balance wheel: swings +-150 degrees 2.5 times a second; drawn under a fixed bridge.
+    bx, by, br = C, C + 98, 40
+    swing = Transform("angle", Dyn("150 * sin(%s * 15.708)" % t, lambda st: 150 * math.sin(st["sms"] * 15.708)))
+    bal = [Arc(br + 6, br + 6, br, 0, 360, "#E6FFFFFF", 2.6, dots=28)]
+    for k in range(4):
+        a = math.pi / 2 * k
+        bal.append(Line(br + 6, br + 6, br + 6 + (br - 3) * math.sin(a), br + 6 - (br - 3) * math.cos(a), WHITE, 1.6))
+        bal.append(Circle(br + 6 + br * math.sin(a + 0.4), br + 6 - br * math.cos(a + 0.4), 5, fill=WHITE))
+    balance = Draw(bal, bx - br - 6, by - br - 6, 2 * br + 12, 2 * br + 12, angle=swing, amb=0)
+    hair = Draw([Circle(bx, by, d, stroke="#40FFFFFF", sw=1) for d in (14, 22, 30, 38)], amb=0)
+    bridge = Draw([RRect(bx - 70, by - 9, 140, 18, 9, stroke="#B3FFFFFF", sw=2),
+                   Circle(bx - 58, by, 6, stroke="#B3FFFFFF", sw=1.6), Circle(bx + 58, by, 6, stroke="#B3FFFFFF", sw=1.6)],
+                  amb=0)
+    jewel = Draw([Circle(bx, by, 9, fill=ACCENT), Circle(bx, by, 3.4, fill="#FF000000")], amb=0)
+
+    # Mainspring barrel = battery: the accent arc is how much power is left.
+    px, py, pr = C + 72, C - 58, 36
+    barrel_rot = Transform("angle", Dyn("([HOUR_0_11] * 60 + [MINUTE]) * -0.5",
+                                        lambda st: -(st["h11"] * 60 + st["m"]) * 0.5))
+    barrel = gear(px, py, pr, barrel_rot, spokes=0, tooth=2.6, alpha_hex="80")
+    power = Draw([Arc(px, py, pr - 9, 0, Dyn("[BATTERY_PERCENT] * 3.6", lambda st: st["battery"] * 3.6), ACCENT, 3.2)],
+                 amb=0, launch="BATTERY_STATUS")
+    pwr_lbl = Text(px - 30, py - 8, 60, 16, "geistmono_medium", 10,
+                   Txt("%s", [Dyn("[BATTERY_PERCENT]", lambda st: st["battery"])]), alpha=200, amb=0)
+
+    indices = []
+    for k in range(12):
+        x, y = ring_xy(196, k * 30)
+        if k % 3 == 0:
+            indices.append(Draw([RRect(-4, -12, 8, 24, 4, fill=WHITE)], x - 4, y - 12, 8, 24, angle=const_angle(k * 30)))
+        else:
+            indices.append(dot(x, y, 7))
+    move = Group([centre_wheel, third, fourth, escape, hair, balance, bridge, jewel, barrel, power, pwr_lbl],
+                 name="movement", gyro=GYRO_BACK)
+    nodes = [
+        Image("movement_ticks", os.path.join(res, "movement_ticks.png"), amb=90),
+        Group(indices, name="indices", amb=200),
+        move,
+        box_slot(0, "slot_top", C - 60, 66, 120, 40, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT",
+                 value_size=14, amb=120),
+        box_slot(1, "slot_left", C - 172, C - 22, 74, 44, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT",
+                 "SHORT_TEXT", value_size=15, amb=120),
+        box_slot(2, "slot_right", C + 98, C - 22, 74, 44, CRAFT_PENDING, "SHORT_TEXT", "HEART_RATE", "SHORT_TEXT",
+                 value_size=15, amb=120),
+        Text(C - 50, C + 148, 100, 16, "geistmono_medium", 11, DATE_TXT, alpha=170, amb=130, spacing=0.12,
+             launch="CALENDAR"),
+        *skeleton_hands(110, 172),
+        Draw([Circle(C, C, 16, fill=WHITE)]),
+        accent_dot([Draw([Circle(C, C, 8, fill=ACCENT)])], [Draw([Circle(C, C, 8, fill=ACCENT)], amb=0)]),
+    ]
+    for n, off in zip(nodes, [0.3, 0.35, 0.0, 0.3, 0.3, 0.3, 0.35, 0.55, 0.55, 0.6, 0.6]):
+        stagger(n, off)
+    configs = [color_config("accent", "accent_label", ACCENTS), bool_config("aod_accent", "aod_accent_label")]
+    return nodes, configs, FLAVORS_2
+
+
 FACES = {
     "orbit": dict(build=orbit, label="Nothing Orbit", clock="DIGITAL"),
     "lunar": dict(build=lunar, label="Nothing Lunar", clock="ANALOG"),
     "matrix": dict(build=matrix, label="Nothing Matrix", clock="DIGITAL"),
+    "dial": dict(build=dial, label="Nothing Dial", clock="ANALOG"),
+    "glow": dict(build=glow, label="Nothing Glow", clock="ANALOG"),
+    "movement": dict(build=movement, label="Nothing Movement", clock="ANALOG"),
 }
 
 
