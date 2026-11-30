@@ -615,9 +615,10 @@ class Slot(Node):
             self.default_system, self.default_type,
             ' primaryProvider="%s" primaryProviderType="%s"' % (self.primary, self.primary_type) if self.primary else ""))
         if self.bounding == "ARC":
+            # The band runs inward from the ellipse by `thickness` and clips the content, so centre it on r.
             cx, cy, r, s, e, th = self.arc
             out.append('<BoundingArc centerX="%s" centerY="%s" width="%s" height="%s" thickness="%s" startAngle="%s" '
-                       'endAngle="%s"/>' % (fmt(cx), fmt(cy), fmt(2 * r), fmt(2 * r), fmt(th), fmt(s), fmt(e)))
+                       'endAngle="%s"/>' % (fmt(cx), fmt(cy), fmt(2 * r + th), fmt(2 * r + th), fmt(th), fmt(s), fmt(e)))
         elif self.bounding == "OVAL":
             out.append('<BoundingOval x="0" y="0" width="%s" height="%s"/>' % (ifmt(w), ifmt(h)))
         else:

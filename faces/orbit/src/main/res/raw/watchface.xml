@@ -60,7 +60,7 @@
 </PartDraw>
 </Group>
 <Group name="seconds_ring" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="angle" value="[SECOND] * -6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="COUNTER_CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * -6"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="80" duration="0.4" startOffset="0.1" interpolation="EASE_IN_OUT"/>
 <Line startX="225" startY="21" endX="225" endY="8"><Stroke color="#FFFFFFFF" thickness="2.6" cap="ROUND"/></Line>
@@ -130,51 +130,51 @@
 <Group name="g_4" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.1" interpolation="EASE_IN_OUT"/>
 <PartText x="209" y="26" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">00</Font></Text>
 </PartText>
 <PartText x="304" y="51" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">05</Font></Text>
 </PartText>
 <PartText x="373" y="120" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">10</Font></Text>
 </PartText>
 <PartText x="398" y="215" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">15</Font></Text>
 </PartText>
 <PartText x="373" y="309" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">20</Font></Text>
 </PartText>
 <PartText x="304" y="379" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">25</Font></Text>
 </PartText>
 <PartText x="209" y="404" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">30</Font></Text>
 </PartText>
 <PartText x="114" y="379" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">35</Font></Text>
 </PartText>
 <PartText x="45" y="310" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">40</Font></Text>
 </PartText>
 <PartText x="20" y="215" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">45</Font></Text>
 </PartText>
 <PartText x="45" y="120" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">50</Font></Text>
 </PartText>
 <PartText x="114" y="51" width="32" height="20" pivotX="0.5" pivotY="0.5" alpha="200">
-<Transform target="angle" value="[SECOND] * 6"><Animation duration="0.45" interpolation="EASE_IN_OUT" angleDirection="CLOCKWISE"/></Transform>
+<Transform target="angle" value="[SECOND_MILLISECOND] * 6"/>
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF">55</Font></Text>
 </PartText>
 </Group>
@@ -359,78 +359,78 @@
 </Group>
 <ComplicationSlot slotId="0" name="slot_top" displayName="slot_top" x="0" y="0" width="450" height="450" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT" primaryProvider="app.structuredonwrist/app.structuredonwrist.NextTaskComplication" primaryProviderType="SHORT_TEXT"/>
-<BoundingArc centerX="225" centerY="225" width="306" height="306" thickness="30" startAngle="-32" endAngle="32"/>
+<BoundingArc centerX="225" centerY="225" width="336" height="336" thickness="30" startAngle="-46" endAngle="46"/>
 <Complication type="SHORT_TEXT">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32)"/><Transform target="endAngle" value="0 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46)"/><Transform target="endAngle" value="0 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="-32" endAngle="32" direction="CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="-46" endAngle="46" direction="CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32)"/><Transform target="endAngle" value="0 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46)"/><Transform target="endAngle" value="0 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46)"/></Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32)"/><Transform target="endAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 32) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46)"/><Transform target="endAngle" value="0 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 46) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="-32" endAngle="32" direction="CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="-46" endAngle="46" direction="CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
 <ComplicationSlot slotId="1" name="slot_lower_left" displayName="slot_lower_left" x="0" y="0" width="450" height="450" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" primaryProvider="app.moneytap/app.moneytap.wear.complications.TodayComplication" primaryProviderType="RANGED_VALUE"/>
-<BoundingArc centerX="225" centerY="225" width="306" height="306" thickness="30" startAngle="195" endAngle="240"/>
+<BoundingArc centerX="225" centerY="225" width="336" height="336" thickness="30" startAngle="187" endAngle="245"/>
 <Complication type="SHORT_TEXT">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="217.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="217.5 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="216 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="216 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="240" endAngle="195" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="245" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="217.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="217.5 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="216 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="216 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/></Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="217.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="217.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="216 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="216 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="240" endAngle="195" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="245" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
 <ComplicationSlot slotId="2" name="slot_lower_right" displayName="slot_lower_right" x="0" y="0" width="450" height="450" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" primaryProvider="com.craftonwrist/com.craftonwrist.PendingComplication" primaryProviderType="SHORT_TEXT"/>
-<BoundingArc centerX="225" centerY="225" width="306" height="306" thickness="30" startAngle="120" endAngle="165"/>
+<BoundingArc centerX="225" centerY="225" width="336" height="336" thickness="30" startAngle="115" endAngle="173"/>
 <Complication type="SHORT_TEXT">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="142.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="142.5 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="144 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="144 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="165" endAngle="120" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="173" endAngle="115" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
-<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="142.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="142.5 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/></Arc>
+<Arc centerX="225" centerY="225" width="306" height="306" startAngle="0" endAngle="0"><Stroke color="#FF1B1B1B" thickness="24" cap="ROUND"/><Transform target="startAngle" value="144 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="144 + clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/></Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="142.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5)"/><Transform target="endAngle" value="142.5 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.96 / 2 + 5, 6, 22.5) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.5" cap="ROUND"/><Transform target="startAngle" value="144 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29)"/><Transform target="endAngle" value="144 - clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29) + 2 * clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * 2.77 / 2 + 5, 6, 29) * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 <PartText x="0" y="0" width="450" height="450" alpha="255">
-<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="165" endAngle="120" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="13" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
+<TextCircular centerX="225" centerY="225" width="306" height="306" startAngle="173" endAngle="115" direction="COUNTER_CLOCKWISE" align="CENTER"><Font family="geistmono_medium" size="12" color="#FFFFFFFF"><Upper><Template>%s %s<Parameter expression="[COMPLICATION.TEXT]"/><Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></TextCircular>
 </PartText>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>

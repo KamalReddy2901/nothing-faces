@@ -19,6 +19,7 @@ SURFACE = "#FF1B1B1B"
 HAIR = "#2EFFFFFF"            # 18 %
 ACCENT = "[CONFIGURATION.accent.0]"
 UNLIT = 36                    # 14 % white, the Glyph "off" dot
+GHOST = 22                    # 9 %: matrix ghost dots, dim enough that lit digits pop on the watch
 DIM = 128                     # 50 %
 
 ACCENTS = [("0", "accent_red", "#FFD71921"), ("1", "accent_orange", "#FFFF6A1F"),
@@ -46,7 +47,7 @@ GYRO_BACK = (Dyn("clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -10", lambda st: -st
 SAMPLES = {   # preview-only complication data: (text, title, ranged fraction or None)
     MONEY_TAP_TODAY: ("₹420", "Today", 0.42), MONEY_TAP_LEFT: ("₹1.2k", "Left", 0.64),
     CRAFT_PENDING: ("4", "Tasks", None), STRUCTURED_NEXT: ("Gym 18:30", "Next", None),
-    "HEART_RATE": ("72", "BPM", None), "STEP_COUNT": ("6240", "Steps", 0.62),
+    "HEART_RATE": ("72", "BPM", None), "STEP_COUNT": ("6240", "Steps", 0.62), "DAY_AND_DATE": ("Mon 30", "", None),
     "WATCH_BATTERY": ("72%", "Batt", 0.72),
 }
 
@@ -103,7 +104,7 @@ def paint_ticks(r_out, n, minor_len, major_every, major_len, minor_w, major_w, a
 def arc_slot(slot_id, name, mid, span, r, primary, primary_type, default_system, default_type, bottom):
     """Arc complication with a self-sizing pill: its length follows the text length (Concentric's trick)."""
     s0, e0 = mid - span / 2, mid + span / 2
-    deg_per_char = 7.9 / r * 180 / math.pi
+    deg_per_char = 7.4 / r * 180 / math.pi
     half = "clamp((textLength([COMPLICATION.TEXT]) + textLength([COMPLICATION.TITLE]) + 1) * %s / 2 + 5, 6, %s)" % (
         fmt(deg_per_char), fmt(span / 2))
 
@@ -112,7 +113,7 @@ def arc_slot(slot_id, name, mid, span, r, primary, primary_type, default_system,
 
     pill = Arc(C, C, r, Dyn("%s - %s" % (fmt(mid), half)), Dyn("%s + %s" % (fmt(mid), half)), SURFACE, 24)
     direction, a_start, a_end = ("COUNTER_CLOCKWISE", e0, s0) if bottom else ("CLOCKWISE", s0, e0)
-    label = ArcText(C, C, r, a_start, a_end, "geistmono_medium", 13, Txt("%s %s", [CTEXT, CTITLE], upper=True),
+    label = ArcText(C, C, r, a_start, a_end, "geistmono_medium", 12, Txt("%s %s", [CTEXT, CTITLE], upper=True),
                     direction=direction)
     progress = Arc(C, C, r - 15, Dyn("%s - %s" % (fmt(mid), half)),
                    Dyn("%s - %s + 2 * %s * %s" % (fmt(mid), half, half, RANGE_FRAC)), ACCENT, 2.5)
@@ -125,7 +126,7 @@ def arc_slot(slot_id, name, mid, span, r, primary, primary_type, default_system,
         out = "" if st["ambient"] else Arc(C, C, r, mid - hh, mid + hh, SURFACE, 24).svg(st)
         if frac is not None:
             out += Arc(C, C, r - 15, mid - hh, mid - hh + 2 * hh * frac, ACCENT, 2.5).svg(st)
-        out += ArcText(C, C, r, a_start, a_end, "geistmono_medium", 13,
+        out += ArcText(C, C, r, a_start, a_end, "geistmono_medium", 12,
                        Txt((text + " " + title).upper()), direction=direction).svg(st)
         return out
 
@@ -164,20 +165,21 @@ def subdial_slot(slot_id, name, cx, cy, d, primary, primary_type, default_system
     bar = Arc(r, r, r - 11, 0, Dyn("360 * %s" % RANGE_FRAC), ACCENT, 3)
     value = Text(4, r - 15, d - 8, 22, "geistmono_medium", 17, Txt("%s", [CTEXT]))
     title = Text(4, r + 6, d - 8, 14, "geist_medium", 9, Txt("%s", [CTITLE], upper=True), alpha=DIM, spacing=0.1)
-    base = Draw([ring] + ticks, 0, 0, d, d)
-    bodies = {"SHORT_TEXT": [base, value, title], "RANGED_VALUE": [base, Draw([bar], 0, 0, d, d), value, title]}
+    base = Draw([Circle(r, r, d, fill="#FF000000"), ring] + ticks, cx - r, cy - r, d, d, amb=110)
+    bodies = {"SHORT_TEXT": [value, title], "RANGED_VALUE": [Draw([bar], 0, 0, d, d), value, title]}
 
     def preview(st):
         text, ttl, frac = SAMPLES.get(primary, SAMPLES.get(default_system, ("--", "", None)))
-        out = base.svg(st)
+        out = ""
         if frac is not None:
             out += Arc(r, r, r - 11, 0, 360 * frac, ACCENT, 3).svg(st)
         out += svg_text(4, r - 15, d - 8, 22, "geistmono_medium", 17, WHITE, "CENTER", text, 1, st)
         out += svg_text(4, r + 6, d - 8, 14, "geist_medium", 9, WHITE, "CENTER", ttl.upper(), DIM / 255, st, 0.9)
         return out
 
-    return Slot(slot_id, name, cx - r, cy - r, d, d, bodies, default_system, default_type, primary, primary_type,
-                bounding="OVAL", amb=110, preview=preview)
+    # The dial face sits outside the slot so it still shows when a provider has no data yet.
+    return [base, Slot(slot_id, name, cx - r, cy - r, d, d, bodies, default_system, default_type, primary,
+                       primary_type, bounding="OVAL", amb=110, preview=preview)]
 
 
 # =====================================================================
@@ -187,11 +189,9 @@ def subdial_slot(slot_id, name, cx, cy, d, primary, primary_type, default_system
 def orbit(res):
     texture(os.path.join(res, "orbit_texture.png"), paint_dot_field(200, 9, 1.8, 14, 40))
 
-    dur = 0.45
-    ring_rot = Transform("angle", Dyn("[SECOND] * -6", lambda st: -stepped(st, dur) * 6), dur, "EASE_IN_OUT",
-                         "COUNTER_CLOCKWISE")
-    upright = lambda: Transform("angle", Dyn("[SECOND] * 6", lambda st: stepped(st, dur) * 6), dur, "EASE_IN_OUT",
-                                "CLOCKWISE")
+    # Free-flowing: driven by the millisecond clock, so it glides and still hits each second on time.
+    ring_rot = Transform("angle", Dyn("[SECOND_MILLISECOND] * -6", lambda st: -st["sms"] * 6))
+    upright = lambda: Transform("angle", Dyn("[SECOND_MILLISECOND] * 6", lambda st: st["sms"] * 6))
 
     tick_shapes = []
     for i in range(60):
@@ -251,10 +251,10 @@ def orbit(res):
         BoolConfig("aod_accent", [marker], [Draw([Circle(C, C - 211, 9, fill=ACCENT)], amb=0),
                                             Draw([Circle(C, C - 211, 9, stroke=WHITE, sw=1.6)], alpha=0, amb=255)]),
         week, hero,
-        arc_slot(0, "slot_top", 0, 64, 153, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT", False),
-        arc_slot(1, "slot_lower_left", 217.5, 45, 153, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT",
+        arc_slot(0, "slot_top", 0, 92, 153, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT", False),
+        arc_slot(1, "slot_lower_left", 216, 58, 153, MONEY_TAP_TODAY, "RANGED_VALUE", "STEP_COUNT",
                  "SHORT_TEXT", True),
-        arc_slot(2, "slot_lower_right", 142.5, 45, 153, CRAFT_PENDING, "SHORT_TEXT", "WATCH_BATTERY",
+        arc_slot(2, "slot_lower_right", 144, 58, 153, CRAFT_PENDING, "SHORT_TEXT", "WATCH_BATTERY",
                  "RANGED_VALUE", True),
         box_slot(3, "slot_bottom", C - 48, 312, 96, 42, None, None, "HEART_RATE", "SHORT_TEXT"),
     ]
@@ -331,23 +331,64 @@ def lunar(res):
     nodes.append(BoolConfig("aod_accent", [Group(dpills)], [Group(dpills, amb=0)]))
     nodes.append(Group(dlabels, name="dates"))
 
-    # Stars (twinkle, parallax) and the dot-matrix moon
+    # Night sky: a baked field of ~300 faint stars plus twinkling glints, slowly turning (one turn per
+    # 10 min, continuous), with tilt parallax, and a shooting star every 20 s. All off in always-on.
     rnd = random.Random(42)
-    stars = []
-    while len(stars) < 22:
-        r, a = rnd.uniform(70, 142), rnd.uniform(0, 360)
+
+    def clear(x, y, pad=0):
+        r = math.hypot(x - C, y - C)
+        if r > 150 or (y > C + 50 and abs(r - 121) < 13) or (abs(x - C) < 72 and C + 56 < y < C + 80):
+            return False                      # keep the weekday arc and the phase name legible
+        return all(math.hypot(x - sx, y - sy) > 40 + pad for sx, sy in ((C - 108, C), (C + 108, C)))
+
+    def paint_sky(g, k):
+        sky = random.Random(9)
+        n = 0
+        while n < 320:
+            r, a = 150 * math.sqrt(sky.random()), sky.uniform(0, 360)
+            x, y = ring_xy(r, a)
+            if not clear(x, y, -12):
+                continue
+            # a faint diagonal "milky way" band gets extra, finer stars
+            band = abs((x - C) * 0.6 - (y - C) * 0.8) < 26
+            if not band and sky.random() < 0.45:
+                continue
+            sz = sky.choice([0.9, 1.1, 1.3, 1.3, 1.6, 2.0]) * (0.8 if band else 1)
+            al = int(min(230, 40 + sky.random() ** 2.2 * 200))
+            g.ellipse([(x - sz) * k, (y - sz) * k, (x + sz) * k, (y + sz) * k], fill=(255, 255, 255, al))
+            n += 1
+
+    texture(os.path.join(res, "lunar_sky.png"), paint_sky)
+    twinklers, glints = [], []
+    while len(twinklers) < 26:
+        r, a = rnd.uniform(40, 148), rnd.uniform(0, 360)
         x, y = ring_xy(r, a)
-        if abs(y - C) < 46 and abs(abs(x - C) - 108) < 46:   # keep clear of the sub-dials
+        if not clear(x, y):
             continue
-        if y > C + 95:                                           # and of the weekday arc
-            continue
-        f, ph = rnd.uniform(0.6, 1.8), rnd.uniform(0, 6.28)
-        base, amp = rnd.randint(40, 80), rnd.randint(110, 175)
-        stars.append(dot(x, y, rnd.choice([2.0, 2.4, 3.0]),
-                         alpha=Dyn("%d + %d * abs(sin([SECOND_MILLISECOND] * %s + %s))" % (base, amp, fmt(f), fmt(ph)),
-                                   lambda st, b=base, am=amp, f=f, ph=ph: b + am * abs(math.sin(st["sms"] * f + ph)))))
-    still = [dot(s.x + s.w / 2 - 0.5, s.y + s.h / 2 - 0.5, 1.6, alpha=60) for s in stars]
-    nodes.append(BoolConfig("twinkle", [Group(stars, amb=0, gyro=GYRO_BACK)], [Group(still, amb=0)]))
+        f, ph = rnd.uniform(0.5, 1.6), rnd.uniform(0, 6.28)
+        base, amp = rnd.randint(30, 70), rnd.randint(120, 185)
+        tw = Dyn("%d + %d * abs(sin([SECOND_MILLISECOND] * %s + %s))" % (base, amp, fmt(f), fmt(ph)),
+                 lambda st, b=base, am=amp, f=f, ph=ph: b + am * abs(math.sin(st["sms"] * f + ph)))
+        if len(glints) < 7 and r > 70:          # brighter stars with a soft halo
+            glints.append(Draw([Circle(x, y, 11, fill="#26FFFFFF"), Circle(x, y, 3.6, fill=WHITE)], alpha=tw))
+        else:
+            twinklers.append(dot(x, y, rnd.choice([2.2, 2.6, 3.0]), alpha=tw))
+    turn = Transform("angle", Dyn("([MINUTE] % 10 * 60 + [SECOND_MILLISECOND]) * 0.6",
+                                  lambda st: ((st["m"] % 10) * 60 + st["sms"]) * 0.6))
+    sky = Group([Image("lunar_sky", os.path.join(res, "lunar_sky.png")),
+                 BoolConfig("twinkle", [Group(twinklers + glints)], [])], name="sky", angle=turn)
+    # Shooting star: a short bright head and a longer dim tail sliding along a big off-centre arc.
+    ph = "([SECOND_MILLISECOND] % 20)"
+    pyph = lambda st: st["sms"] % 20
+    mcx, mcy, mr = C - 330, C - 420, 520           # path: upper right, falling toward the centre
+    head = lambda st: 122 + pyph(st) * 18
+    hexpr = "122 + %s * 18" % ph
+    meteor = Group([
+        Draw([Arc(mcx, mcy, mr, Dyn(hexpr + " - 7", lambda st: head(st) - 7), Dyn(hexpr, head), "#66FFFFFF", 1.2)]),
+        Draw([Arc(mcx, mcy, mr, Dyn(hexpr + " - 2", lambda st: head(st) - 2), Dyn(hexpr, head), WHITE, 2.0)]),
+    ], name="meteor", alpha=Dyn("%s < 1.1 ? 255 * (1 - %s / 1.1) : 0" % (ph, ph),
+                                lambda st: 255 * (1 - pyph(st) / 1.1) if pyph(st) < 1.1 else 0))
+    nodes.append(Group([sky, BoolConfig("twinkle", [meteor], [])], name="night", amb=0, gyro=GYRO_BACK))
     nodes.append(moon_nodes(C, C - 2, 58, 7.25, 5.0))
     nodes.append(Text(C - 70, C + 60, 140, 16, "geistmono_medium", 9.5,
                       Txt("%s", [Dyn("[MOON_PHASE_TYPE_STRING]", lambda st: "Waxing gibbous")], upper=True),
@@ -357,8 +398,8 @@ def lunar(res):
     days = [("MON", 2), ("TUE", 3), ("WED", 4), ("THU", 5), ("FRI", 6), ("SAT", 7), ("SUN", 1)]
     wfill, wtext = [], []
     for i, (nm, k) in enumerate(days):
-        ang = 180 - (i - 3) * 15.5
-        x, y = ring_xy(139, ang)
+        ang = 180 - (i - 3) * 17
+        x, y = ring_xy(121, ang)
         on = lambda st, k=k: st["dow"] == k
         wfill.append(Draw([RRect(0, 0, 32, 17, 8.5, fill=ACCENT)], x - 16, y - 8.5, 32, 17,
                           alpha=Dyn("[DAY_OF_WEEK] == %d ? 255 : 0" % k, lambda st, on=on: 255 if on(st) else 0)))
@@ -369,9 +410,9 @@ def lunar(res):
     nodes.append(Group(wtext, name="weekdays"))
 
     nodes += [
-        subdial_slot(0, "slot_left", C - 108, C, 68, MONEY_TAP_LEFT, "RANGED_VALUE", "WATCH_BATTERY", "RANGED_VALUE"),
-        subdial_slot(1, "slot_right", C + 108, C, 68, CRAFT_PENDING, "SHORT_TEXT", "STEP_COUNT", "RANGED_VALUE"),
-        box_slot(2, "slot_top", C - 62, 62, 124, 34, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT",
+        *subdial_slot(0, "slot_left", C - 108, C, 68, MONEY_TAP_LEFT, "RANGED_VALUE", "WATCH_BATTERY", "RANGED_VALUE"),
+        *subdial_slot(1, "slot_right", C + 108, C, 68, CRAFT_PENDING, "SHORT_TEXT", "STEP_COUNT", "RANGED_VALUE"),
+        box_slot(2, "slot_top", C - 60, 86, 120, 34, STRUCTURED_NEXT, "SHORT_TEXT", "NEXT_EVENT", "SHORT_TEXT",
                  value_size=14, amb=120),
     ]
 
@@ -391,7 +432,7 @@ def lunar(res):
     ]
     configs = [color_config("accent", "accent_label", ACCENTS), bool_config("twinkle", "twinkle_label"),
                bool_config("aod_accent", "aod_accent_label")]
-    offs = [0.3, 0.2, 0.25, 0.2, 0.25, 0.0, 0.4, 0.1, 0.2, 0.25, 0.3, 0.3, 0.35, 0.55, 0.55, 0.55, 0.55, 0.0]
+    offs = [0.3, 0.2, 0.25, 0.2, 0.25, 0.0, 0.4, 0.1, 0.2, 0.25, 0.3, 0.3, 0.3, 0.3, 0.35, 0.55, 0.55, 0.55, 0.55, 0.0]
     for n, off in zip(nodes, offs):
         stagger(n, off)
     flavors = [("0", "flavor_signal", [("accent", "0"), ("twinkle", "TRUE"), ("aod_accent", "TRUE")]),
@@ -440,7 +481,7 @@ WEATHER_GLYPHS = {
 }
 
 
-def weather_glyph(cx, cy, pitch=3.5, d=2.7):
+def weather_glyph(cx, cy, pitch=4.4, d=3.5):
     """9x9 ghost-dot weather icon for every WEATHER.CONDITION, plus temperature; '--' when unavailable."""
     unknown = "......... ......... ......... ......... ..#####.. ......... ......... ......... ........."
     weather = lambda st: st.get("weather", {"avail": True, "cond": 14, "day": True, "temp": 24})
@@ -454,34 +495,34 @@ def weather_glyph(cx, cy, pitch=3.5, d=2.7):
                     fns.append(fn)
             unk = unknown.split()[r][c] == "#"
             if not terms and not unk:
-                expr, fn = "%d" % UNLIT, (lambda st: UNLIT)
+                expr, fn = "%d" % GHOST, (lambda st: GHOST)
             else:
                 parts = []
                 if terms:
                     parts.append("([WEATHER.IS_AVAILABLE] && (%s))" % " || ".join(terms))
                 if unk:
                     parts.append("(![WEATHER.IS_AVAILABLE] || [WEATHER.CONDITION] == 0)")
-                expr = "%s ? 255 : %d" % (" || ".join(parts), UNLIT)
+                expr = "%s ? 255 : %d" % (" || ".join(parts), GHOST)
 
                 def fn(st, fns=fns, unk=unk):
                     w = weather(st)
                     on = (w["avail"] and any(f(w) for f in fns)) or (unk and (not w["avail"] or w["cond"] == 0))
-                    return 255 if on else UNLIT
+                    return 255 if on else GHOST
             x, y = cx - 4 * pitch + c * pitch, cy - 4 * pitch + r * pitch
-            dots.append(dot(x, y, d, alpha=Dyn(expr, fn) if terms or unk else UNLIT))
+            dots.append(dot(x, y, d, alpha=Dyn(expr, fn) if terms or unk else GHOST))
     avail = Dyn("[WEATHER.IS_AVAILABLE] ? 255 : 0", lambda st: 255 if weather(st)["avail"] else 0)
     unavail = Dyn("[WEATHER.IS_AVAILABLE] ? 0 : 160", lambda st: 0 if weather(st)["avail"] else 160)
     temp = Dyn("[WEATHER.TEMPERATURE]", lambda st: weather(st)["temp"])
     return Group([
         Group(dots, amb=0),
-        Text(cx + 20, cy - 12, 60, 24, "geistmono_medium", 17, Txt("%s°", [temp]), align="START", alpha=avail, amb=150),
-        Text(cx + 20, cy - 12, 60, 24, "geistmono_medium", 17, Txt("--°"), align="START", alpha=unavail, amb=150),
+        Text(cx + 24, cy - 12, 60, 24, "geistmono_medium", 17, Txt("%s°", [temp]), align="START", alpha=avail, amb=150),
+        Text(cx + 24, cy - 12, 60, 24, "geistmono_medium", 17, Txt("--°"), align="START", alpha=unavail, amb=150),
     ], name="weather")
 
 
 def matrix(res):
-    texture(os.path.join(res, "matrix_field.png"), paint_dot_field(222, 11, 2.2, 20, 26))
-    pitch, d = 20, 13
+    texture(os.path.join(res, "matrix_field.png"), paint_dot_field(222, 11, 2.0, 12, 20))
+    pitch, d = 20, 14.5
     x0, y0 = C - 5 * pitch, C - 7 * pitch
     hour = "([IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12])"
     hval = lambda st: st["h24"] if st["is24"] else st["h12"]
@@ -493,9 +534,9 @@ def matrix(res):
     for row in range(15):
         if row == 7:
             continue
-        shapes = [Circle(x0 + c * pitch, y0 + row * pitch, d, fill=WHITE) for c in range(11) if c != 5]
-        wave = Dyn("%d + 160 * clamp(1 - abs(%d - [SECOND_MILLISECOND] * 15), 0, 1)" % (UNLIT, row),
-                   lambda st, r=row: UNLIT + 160 * max(0, min(1, 1 - abs(r - st["sms"] * 15))))
+        shapes = [Circle(x0 + c * pitch, y0 + row * pitch, 9, fill=WHITE) for c in range(11) if c != 5]
+        wave = Dyn("%d + 150 * clamp(1 - abs(%d - [SECOND_MILLISECOND] * 15), 0, 1)" % (GHOST, row),
+                   lambda st, r=row: GHOST + 150 * max(0, min(1, 1 - abs(r - st["sms"] * 15))))
         unlit_rows.append(Draw(shapes, alpha=wave))
     lit = []
     for (cx, ry), (dexpr, dfn) in zip(origins, digits):
@@ -510,8 +551,7 @@ def matrix(res):
                 lit.append(dot(x0 + (cx + c) * pitch, y0 + (ry + r) * pitch, d, alpha=alpha, scale_amb=0.62))
 
     blink = Dyn("[SECOND] % 2 == 0 ? 255 : 50", lambda st: 255 if st["s"] % 2 == 0 else 50)
-    # Comet ring: 60 dots with a fading tail, the whole ring turns one step per second.
-    dur = 0.4
+    # Comet ring: 60 dots with a fading tail; the ring glides continuously with the seconds.
     comet = []
     for k in range(60):
         x, y = ring_xy(213, -k * 6)
@@ -520,31 +560,38 @@ def matrix(res):
         else:
             a = max(40, int(240 * (1 - k / 22) ** 1.4)) if k < 22 else 40
             comet.append(Circle(x, y, 5.2 if k < 8 else 4.4, fill="#%02XFFFFFF" % a))
-    spin = Transform("angle", Dyn("[SECOND] * 6", lambda st: stepped(st, dur) * 6), dur, "EASE_IN_OUT", "CLOCKWISE")
+    spin = Transform("angle", Dyn("[SECOND_MILLISECOND] * 6", lambda st: st["sms"] * 6))
 
     def glyph_bar(x, source, pyval, launch):
-        dots = []
+        """Ten Glyph-style capsules: full ones white, the one being filled in the accent, the rest a dim track."""
+        segs = []
         for i in range(10):
-            y = C + 64 - i * 14.2
-            dots.append(dot(x, y, 6.5, alpha=Dyn("%s >= %d ? 255 : %d" % (source, (i + 1) * 10, UNLIT),
-                                                 lambda st, i=i: 255 if pyval(st) >= (i + 1) * 10 else UNLIT)))
-        return Group(dots, amb=0, launch=launch)
+            y = C + 62 - i * 14
+            lvl = (i + 1) * 10
+            segs.append(Draw([RRect(x - 3.5, y - 5.5, 7, 11, 3.5, fill="#40FFFFFF")]))
+            segs.append(Draw([RRect(x - 3.5, y - 5.5, 7, 11, 3.5, fill=WHITE)],
+                             alpha=Dyn("%s >= %d ? 255 : 0" % (source, lvl),
+                                       lambda st, l=lvl: 255 if pyval(st) >= l else 0)))
+            segs.append(Draw([RRect(x - 3.5, y - 5.5, 7, 11, 3.5, fill=ACCENT)],
+                             alpha=Dyn("(%s >= %d && %s < %d) ? 255 : 0" % (source, lvl - 10, source, lvl),
+                                       lambda st, l=lvl: 255 if l - 10 <= pyval(st) < l else 0)))
+        return Group(segs, amb=0, launch=launch)
 
     unlit_group = Group(unlit_rows, amb=0)
     nodes = [
         BoolConfig("texture", [Image("matrix_field", os.path.join(res, "matrix_field.png"), amb=0)], []),
         Group([Draw(comet)], name="comet_ring", angle=spin, amb=0),
-        glyph_bar(52, "[STEP_PERCENT]", lambda st: st["step_pct"], None),
-        glyph_bar(398, "[BATTERY_PERCENT]", lambda st: st["battery"], "BATTERY_STATUS"),
-        Text(30, C + 74, 44, 14, "geist_medium", 8.5, Txt("STEP"), alpha=DIM, amb=0, spacing=0.1),
-        Text(376, C + 74, 44, 14, "geist_medium", 8.5, Txt("BATT"), alpha=DIM, amb=0, spacing=0.1),
+        glyph_bar(50, "clamp([STEP_PERCENT], 0, 100)", lambda st: st["step_pct"], None),
+        glyph_bar(400, "[BATTERY_PERCENT]", lambda st: st["battery"], "BATTERY_STATUS"),
+        Text(28, C + 72, 44, 14, "geist_medium", 9, Txt("STEP"), alpha=170, amb=0, spacing=0.1),
+        Text(378, C + 72, 44, 14, "geist_medium", 9, Txt("BATT"), alpha=170, amb=0, spacing=0.1),
         Group([unlit_group, Group(lit),
                BoolConfig("aod_accent", [dot(C, C, d, color=ACCENT, alpha=blink, amb=255)],
                           [dot(C, C, d, color=ACCENT, alpha=blink, amb=0)])], name="matrix", gyro=GYRO),
-        box_slot(0, "slot_top", C + 4, 30, 100, 40, None, None, "WATCH_BATTERY", "SHORT_TEXT", value_size=16, amb=100),
+        box_slot(0, "slot_top", C + 8, 34, 96, 40, None, None, "DAY_AND_DATE", "SHORT_TEXT", value_size=16, amb=100),
         box_slot(1, "slot_bottom", C - 60, 374, 120, 40, MONEY_TAP_TODAY, "RANGED_VALUE", "DAY_AND_DATE",
                  "SHORT_TEXT", value_size=16, amb=100),
-        weather_glyph(C - 74, 50),
+        weather_glyph(C - 82, 54),
     ]
     configs = [color_config("accent", "accent_label", ACCENTS), bool_config("texture", "texture_label"),
                bool_config("aod_accent", "aod_accent_label")]

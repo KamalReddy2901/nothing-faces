@@ -8,9 +8,9 @@ Geist Mono / Geist Pixel Circle (all SIL OFL 1.1).
 
 | Face | Package | What moves | Always-on (lit %) |
 | --- | --- | --- | --- |
-| **Orbit** | `app.nothingfaces.orbit` | A 60-position seconds ring rotates under a fixed accent dot, with its numerals counter-rotating so they stay upright; dotted minute track; weekday strip; dot-pixel hours and a capsule for minutes that drift with wrist tilt | Hours, minutes, date, sparse ticks (~7 %) |
-| **Lunar** | `app.nothingfaces.lunar` | Analog: month ring and 1–31 date ring with today marked; a dot-matrix moon showing the real phase; twinkling stars with tilt parallax; skeleton hands and a sweeping accent seconds hand; two subdials | Hands, moon outline, dimmed rings (~9 %) |
-| **Matrix** | `app.nothingfaces.matrix` | 5×7 dot-matrix numerals over ghost dots; a scan wave rolls down at each new minute; comet seconds ring; Glyph-style bars for steps and battery; dot-matrix weather glyph | Lit dots only, shrunk (~3 %) |
+| **Orbit** | `app.nothingfaces.orbit` | A 60-position seconds ring glides continuously under a fixed accent dot, with its numerals counter-rotating so they stay upright; dotted minute track; weekday strip; dot-pixel hours and a capsule for minutes that drift with wrist tilt | Hours, minutes, date, sparse ticks (~7 %) |
+| **Lunar** | `app.nothingfaces.lunar` | Analog: month ring and 1–31 date ring with today marked; a dot-matrix moon showing the real phase; a slowly turning star field with twinkling stars, a shooting star every 20 s and tilt parallax; skeleton hands and a sweeping accent seconds hand; two subdials | Hands, moon outline, dimmed rings (~9 %) |
+| **Matrix** | `app.nothingfaces.matrix` | 5×7 dot-matrix numerals over ghost dots; a scan wave rolls down at each new minute; gliding comet seconds ring; Glyph-style capsule bars for steps and battery; dot-matrix weather glyph | Lit dots only, shrunk (~3 %) |
 
 Motion previews: [orbit](previews/orbit-motion.gif), [lunar](previews/lunar-motion.gif), [matrix](previews/matrix-motion.gif).
 Each GIF ends with the staggered power-down into always-on (elements fade out one after another

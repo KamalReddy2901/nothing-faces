@@ -671,177 +671,186 @@
 </PartText>
 </Group>
 </Group>
+<Group name="night" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
+<Gyro x="clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -10" y="clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -10"/>
+<Group name="sky" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="angle" value="([MINUTE] % 10 * 60 + [SECOND_MILLISECOND]) * 0.6"/>
+<PartImage x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Image resource="lunar_sky"/>
+</PartImage>
 <BooleanConfiguration id="twinkle">
 <BooleanOption id="TRUE">
 <Group name="g_23" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Group name="g_24" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
-<Gyro x="clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -10" y="clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -10"/>
-<PartDraw x="241" y="108" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="46 + 121 * abs(sin([SECOND_MILLISECOND] * 0.93 + 1.4))"/>
-<Ellipse x="0.66" y="0.89" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="250" y="274" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="51 + 133 * abs(sin([SECOND_MILLISECOND] * 0.81 + 1.35))"/>
+<Ellipse x="0.65" y="0.51" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="242" y="124" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="41 + 135 * abs(sin([SECOND_MILLISECOND] * 0.86 + 3.17))"/>
-<Ellipse x="0.18" y="0.88" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="268" y="217" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="44 + 132 * abs(sin([SECOND_MILLISECOND] * 0.82 + 0.5))"/>
+<Ellipse x="0.22" y="0.48" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="178" y="296" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="50 + 164 * abs(sin([SECOND_MILLISECOND] * 1.57 + 0.04))"/>
-<Ellipse x="0.12" y="0.52" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="263" y="265" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="65 + 148 * abs(sin([SECOND_MILLISECOND] * 1.59 + 4.02))"/>
+<Ellipse x="0.11" y="0.39" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="298" y="123" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="62 + 143 * abs(sin([SECOND_MILLISECOND] * 1.06 + 2.25))"/>
-<Ellipse x="0.85" y="0.93" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="182" y="203" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="34 + 147 * abs(sin([SECOND_MILLISECOND] * 1.39 + 2.52))"/>
+<Ellipse x="0.07" y="0.43" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="127" y="170" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="76 + 134 * abs(sin([SECOND_MILLISECOND] * 1.34 + 5.41))"/>
-<Ellipse x="0.13" y="0.99" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="161" y="141" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="38 + 185 * abs(sin([SECOND_MILLISECOND] * 0.94 + 1.38))"/>
+<Ellipse x="0.94" y="0.1" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="212" y="98" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="64 + 145 * abs(sin([SECOND_MILLISECOND] * 1.63 + 5.44))"/>
-<Ellipse x="0.15" y="0.68" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="238" y="176" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="57 + 128 * abs(sin([SECOND_MILLISECOND] * 0.62 + 3.94))"/>
+<Ellipse x="0.23" y="0.05" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="310" y="299" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="57 + 119 * abs(sin([SECOND_MILLISECOND] * 1.04 + 1.32))"/>
-<Ellipse x="0.42" y="0.97" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="221" y="142" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="30 + 134 * abs(sin([SECOND_MILLISECOND] * 1.08 + 6.1))"/>
+<Ellipse x="0.52" y="0.31" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="244" y="308" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="75 + 138 * abs(sin([SECOND_MILLISECOND] * 0.92 + 5.81))"/>
-<Ellipse x="0.08" y="0.67" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="283" y="184" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="46 + 184 * abs(sin([SECOND_MILLISECOND] * 0.5 + 4.53))"/>
+<Ellipse x="0.99" y="0.78" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="184" y="159" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="53 + 173 * abs(sin([SECOND_MILLISECOND] * 1.28 + 4.51))"/>
-<Ellipse x="0.99" y="0.9" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="282" y="149" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="62 + 145 * abs(sin([SECOND_MILLISECOND] * 1.19 + 5.29))"/>
+<Ellipse x="0.68" y="0.49" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="118" y="306" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="75 + 143 * abs(sin([SECOND_MILLISECOND] * 0.77 + 0.88))"/>
-<Ellipse x="0.97" y="0.86" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="291" y="181" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="30 + 161 * abs(sin([SECOND_MILLISECOND] * 1.55 + 5.79))"/>
+<Ellipse x="0.99" y="0.29" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="156" y="134" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="48 + 175 * abs(sin([SECOND_MILLISECOND] * 1.08 + 1.38))"/>
-<Ellipse x="0.68" y="0.03" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="205" y="185" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="49 + 150 * abs(sin([SECOND_MILLISECOND] * 1.47 + 5.22))"/>
+<Ellipse x="0.76" y="0.91" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="246" y="150" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="67 + 118 * abs(sin([SECOND_MILLISECOND] * 0.73 + 3.94))"/>
-<Ellipse x="0.13" y="0.58" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="175" y="229" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="64 + 136 * abs(sin([SECOND_MILLISECOND] * 1.4 + 6.14))"/>
+<Ellipse x="0.71" y="0.4" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="221" y="126" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="40 + 124 * abs(sin([SECOND_MILLISECOND] * 1.23 + 6.1))"/>
-<Ellipse x="0.12" y="0.05" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="187" y="118" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="68 + 174 * abs(sin([SECOND_MILLISECOND] * 0.68 + 3.31))"/>
+<Ellipse x="0.43" y="0.79" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="329" y="290" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="40 + 143 * abs(sin([SECOND_MILLISECOND] * 0.95 + 0.99))"/>
-<Ellipse x="0.25" y="0.78" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="150" y="263" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="58 + 135 * abs(sin([SECOND_MILLISECOND] * 0.91 + 5.65))"/>
+<Ellipse x="0.67" y="0.16" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="168" y="278" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="52 + 129 * abs(sin([SECOND_MILLISECOND] * 1.61 + 3.19))"/>
-<Ellipse x="0.78" y="0.61" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="278" y="257" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="44 + 120 * abs(sin([SECOND_MILLISECOND] * 1.15 + 1.45))"/>
+<Ellipse x="0.57" y="0.68" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="193" y="159" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="59 + 140 * abs(sin([SECOND_MILLISECOND] * 1.65 + 5.22))"/>
-<Ellipse x="0.23" y="0.57" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="265" y="114" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="51 + 129 * abs(sin([SECOND_MILLISECOND] * 0.57 + 0.2))"/>
+<Ellipse x="0.6" y="0.93" width="3" height="3"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="188" y="303" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="44 + 126 * abs(sin([SECOND_MILLISECOND] * 0.69 + 4.6))"/>
-<Ellipse x="0.13" y="0.64" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="166" y="255" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="66 + 180 * abs(sin([SECOND_MILLISECOND] * 0.74 + 0.83))"/>
+<Ellipse x="0.53" y="0.92" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="185" y="112" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="78 + 164 * abs(sin([SECOND_MILLISECOND] * 0.8 + 3.31))"/>
-<Ellipse x="0.48" y="0.99" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="107" y="179" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="57 + 165 * abs(sin([SECOND_MILLISECOND] * 0.71 + 0.61))"/>
+<Ellipse x="0.01" y="0.61" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="136" y="270" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="68 + 125 * abs(sin([SECOND_MILLISECOND] * 1.05 + 5.65))"/>
-<Ellipse x="0.99" y="0.64" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="159" y="168" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="36 + 127 * abs(sin([SECOND_MILLISECOND] * 0.56 + 4.1))"/>
+<Ellipse x="0.99" y="0.35" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="261" y="146" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="42 + 152 * abs(sin([SECOND_MILLISECOND] * 1.36 + 1.44))"/>
-<Ellipse x="0.04" y="0.55" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="272" y="205" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="41 + 155 * abs(sin([SECOND_MILLISECOND] * 1.09 + 0.88))"/>
+<Ellipse x="0.05" y="0.11" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="141" y="133" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="70 + 162 * abs(sin([SECOND_MILLISECOND] * 1.29 + 1.53))"/>
-<Ellipse x="0.77" y="0.77" width="2" height="2"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="192" y="164" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="65 + 132 * abs(sin([SECOND_MILLISECOND] * 0.99 + 5.41))"/>
+<Ellipse x="0.84" y="0.56" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
-<PartDraw x="274" y="304" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
-<Transform target="alpha" value="46 + 117 * abs(sin([SECOND_MILLISECOND] * 1.64 + 0.34))"/>
-<Ellipse x="0.42" y="0.79" width="2.4" height="2.4"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="246" y="189" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="56 + 182 * abs(sin([SECOND_MILLISECOND] * 1.33 + 1.48))"/>
+<Ellipse x="0.7" y="0.05" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="260" y="274" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="54 + 153 * abs(sin([SECOND_MILLISECOND] * 0.56 + 2.38))"/>
+<Ellipse x="0.45" y="0.98" width="2.6" height="2.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="157" y="247" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="61 + 139 * abs(sin([SECOND_MILLISECOND] * 1.3 + 4.92))"/>
+<Ellipse x="0.04" y="0.22" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="209" y="153" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="50 + 127 * abs(sin([SECOND_MILLISECOND] * 1.14 + 3.4))"/>
+<Ellipse x="0.83" y="0.24" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="222" y="326" width="4" height="4" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="62 + 130 * abs(sin([SECOND_MILLISECOND] * 1.44 + 0.99))"/>
+<Ellipse x="0.05" y="0.97" width="2.2" height="2.2"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="36 + 131 * abs(sin([SECOND_MILLISECOND] * 0.8 + 1.4))"/>
+<Ellipse x="236.57" y="111.79" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="240.27" y="115.49" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="68 + 123 * abs(sin([SECOND_MILLISECOND] * 0.6 + 1.46))"/>
+<Ellipse x="240.09" y="117.79" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="243.79" y="121.49" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="32 + 178 * abs(sin([SECOND_MILLISECOND] * 0.88 + 1.66))"/>
+<Ellipse x="282.27" y="270.75" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="285.97" y="274.45" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="70 + 166 * abs(sin([SECOND_MILLISECOND] * 0.92 + 3.47))"/>
+<Ellipse x="203.04" y="122.98" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="206.74" y="126.68" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="43 + 154 * abs(sin([SECOND_MILLISECOND] * 0.9 + 2.32))"/>
+<Ellipse x="166.78" y="265.58" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="170.48" y="269.28" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="64 + 151 * abs(sin([SECOND_MILLISECOND] * 0.58 + 3.99))"/>
+<Ellipse x="113.65" y="266.46" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="117.35" y="270.16" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="59 + 138 * abs(sin([SECOND_MILLISECOND] * 1.22 + 2.48))"/>
+<Ellipse x="343.18" y="272.72" width="11" height="11"><Fill color="#26FFFFFF"/></Ellipse>
+<Ellipse x="346.88" y="276.42" width="3.6" height="3.6"><Fill color="#FFFFFFFF"/></Ellipse>
 </PartDraw>
 </Group>
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
 <Group name="g_25" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
+<BooleanConfiguration id="twinkle">
+<BooleanOption id="TRUE">
 <Group name="g_26" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/>
-<PartDraw x="241" y="108" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
+<Group name="meteor" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Transform target="alpha" value="([SECOND_MILLISECOND] % 20) &lt; 1.1 ? 255 * (1 - ([SECOND_MILLISECOND] % 20) / 1.1) : 0"/>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="-105" centerY="-195" width="1040" height="1040" startAngle="0" endAngle="0"><Stroke color="#66FFFFFF" thickness="1.2" cap="ROUND"/><Transform target="startAngle" value="122 + ([SECOND_MILLISECOND] % 20) * 18 - 7"/><Transform target="endAngle" value="122 + ([SECOND_MILLISECOND] % 20) * 18"/></Arc>
 </PartDraw>
-<PartDraw x="242" y="124" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="178" y="296" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="298" y="123" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="127" y="170" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="212" y="98" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="310" y="299" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="244" y="308" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="184" y="159" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="118" y="306" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="156" y="134" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="246" y="150" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="221" y="126" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="329" y="290" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="168" y="278" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="193" y="159" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="188" y="303" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="185" y="112" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="136" y="270" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="261" y="146" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="141" y="133" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.2" y="0.2" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
-</PartDraw>
-<PartDraw x="274" y="304" width="3" height="3" pivotX="0.5" pivotY="0.5" alpha="60">
-<Ellipse x="0.7" y="0.7" width="1.6" height="1.6"><Fill color="#FFFFFFFF"/></Ellipse>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="-105" centerY="-195" width="1040" height="1040" startAngle="0" endAngle="0"><Stroke color="#FFFFFFFF" thickness="2" cap="ROUND"/><Transform target="startAngle" value="122 + ([SECOND_MILLISECOND] % 20) * 18 - 2"/><Transform target="endAngle" value="122 + ([SECOND_MILLISECOND] % 20) * 18"/></Arc>
 </PartDraw>
 </Group>
 </Group>
 </BooleanOption>
+<BooleanOption id="FALSE">
+<Group name="g_27" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+</Group>
+</BooleanOption>
 </BooleanConfiguration>
+</Group>
 <Group name="moon" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Gyro x="clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -10" y="clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -10"/>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
@@ -1044,7 +1053,7 @@
 <Ellipse x="244.25" y="271.25" width="5" height="5"><Fill color="#24FFFFFF"/></Ellipse>
 <Ellipse x="222.5" y="278.5" width="5" height="5"><Fill color="#24FFFFFF"/></Ellipse>
 </PartDraw>
-<Group name="g_27" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_28" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="120" duration="0.4" startOffset="0.4" interpolation="EASE_IN_OUT"/>
 <PartDraw x="222" y="162" width="6" height="6" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[MOON_PHASE_POSITION] &lt; 14.765 ? (0 &gt;= 0 * cos([MOON_PHASE_POSITION] * 0.21277) ? 251 : 0) : (0 &lt;= -0 * cos([MOON_PHASE_POSITION] * 0.21277) ? 251 : 0)"/>
@@ -1842,33 +1851,33 @@
 </PartText>
 <BooleanConfiguration id="aod_accent">
 <BooleanOption id="TRUE">
-<Group name="g_28" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Group name="g_29" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<PartDraw x="108" y="312" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_30" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="115" y="293" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="137" y="336" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="141" y="317" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="172" y="350" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="174" y="332" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="209" y="356" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="209" y="338" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="246" y="350" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="244" y="332" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="281" y="336" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="277" y="317" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="310" y="312" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="303" y="293" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
@@ -1876,34 +1885,34 @@
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g_30" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Group name="g_31" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_32" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.2" interpolation="EASE_IN_OUT"/>
-<PartDraw x="108" y="312" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="115" y="293" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="137" y="336" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="141" y="317" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="172" y="350" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="174" y="332" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="209" y="356" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="209" y="338" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="246" y="350" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="244" y="332" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="281" y="336" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="277" y="317" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
-<PartDraw x="310" y="312" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartDraw x="303" y="293" width="32" height="17" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 255 : 0"/>
 <RoundRectangle x="0" y="0" width="32" height="17" cornerRadiusX="8.5" cornerRadiusY="8.5"><Fill color="[CONFIGURATION.accent.0]"/></RoundRectangle>
 </PartDraw>
@@ -1913,67 +1922,69 @@
 </BooleanConfiguration>
 <Group name="weekdays" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Group name="amb_44" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="106" y="312" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="113" y="292" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">MON</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_45" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="135" y="335" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="139" y="316" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">TUE</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_46" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="170" y="350" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="172" y="332" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">WED</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_47" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="207" y="355" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="207" y="337" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">THU</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_48" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="244" y="350" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="242" y="332" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">FRI</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_49" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="279" y="335" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="275" y="316" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">SAT</Font></Text>
 </PartText>
 </Group>
 <Group name="amb_50" x="0" y="0" width="450" height="450"><Variant mode="AMBIENT" target="alpha" value="170" duration="0.4" startOffset="0.25" interpolation="EASE_IN_OUT"/>
-<PartText x="308" y="312" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="301" y="292" width="36" height="18" pivotX="0.5" pivotY="0.5" alpha="255">
 <Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 255 : 95"/>
 <Text align="CENTER"><Font family="geist_semibold" size="9.5" color="#FFFFFFFF" letterSpacing="0.06">SUN</Font></Text>
 </PartText>
 </Group>
 </Group>
+<PartDraw x="83" y="191" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="110" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
+<Ellipse x="0" y="0" width="68" height="68"><Fill color="#FF000000"/></Ellipse>
+<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
+<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+</PartDraw>
 <ComplicationSlot slotId="0" name="slot_left" displayName="slot_left" x="83" y="191" width="68" height="68" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" primaryProvider="app.moneytap/app.moneytap.wear.complications.RemainingComplication" primaryProviderType="RANGED_VALUE"/>
 <BoundingOval x="0" y="0" width="68" height="68"/>
 <Complication type="SHORT_TEXT">
-<PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
-<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
-<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-</PartDraw>
 <PartText x="4" y="19" width="60" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
@@ -1982,21 +1993,6 @@
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
-<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
-<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-</PartDraw>
 <PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
 <Arc centerX="34" centerY="34" width="46" height="46" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="360 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
@@ -2009,25 +2005,27 @@
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="110" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
+<PartDraw x="299" y="191" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
+<Variant mode="AMBIENT" target="alpha" value="110" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
+<Ellipse x="0" y="0" width="68" height="68"><Fill color="#FF000000"/></Ellipse>
+<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
+<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
+<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
+</PartDraw>
 <ComplicationSlot slotId="1" name="slot_right" displayName="slot_right" x="299" y="191" width="68" height="68" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="RANGED_VALUE" primaryProvider="com.craftonwrist/com.craftonwrist.PendingComplication" primaryProviderType="SHORT_TEXT"/>
 <BoundingOval x="0" y="0" width="68" height="68"/>
 <Complication type="SHORT_TEXT">
-<PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
-<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
-<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-</PartDraw>
 <PartText x="4" y="19" width="60" height="22" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
@@ -2036,21 +2034,6 @@
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
-<Ellipse x="0" y="0" width="68" height="68"><Stroke color="#2EFFFFFF" thickness="1.2"/></Ellipse>
-<Ellipse x="32.4" y="3.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="61.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="58.01" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="47.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="32.4" y="61.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="58.01" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="47.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="3.4" y="32.4" width="3.2" height="3.2"><Fill color="#FFFFFFFF"/></Ellipse>
-<Ellipse x="7.79" y="18.4" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-<Ellipse x="18.4" y="7.79" width="2.2" height="2.2"><Fill color="#66FFFFFF"/></Ellipse>
-</PartDraw>
 <PartDraw x="0" y="0" width="68" height="68" pivotX="0.5" pivotY="0.5" alpha="255">
 <Arc centerX="34" centerY="34" width="46" height="46" startAngle="0" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="360 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
@@ -2063,27 +2046,27 @@
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="110" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 </ComplicationSlot>
-<ComplicationSlot slotId="2" name="slot_top" displayName="slot_top" x="163" y="62" width="124" height="34" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+<ComplicationSlot slotId="2" name="slot_top" displayName="slot_top" x="165" y="86" width="120" height="34" supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
 <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT" primaryProvider="app.structuredonwrist/app.structuredonwrist.NextTaskComplication" primaryProviderType="SHORT_TEXT"/>
-<BoundingRoundBox x="0" y="0" width="124" height="34" cornerRadius="17"/>
+<BoundingRoundBox x="0" y="0" width="120" height="34" cornerRadius="17"/>
 <Complication type="SHORT_TEXT">
-<PartText x="0" y="0" width="124" height="20" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="120" height="20" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="18" width="124" height="14" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="18" width="120" height="14" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
 </Complication>
 <Complication type="RANGED_VALUE">
-<PartText x="0" y="0" width="124" height="20" pivotX="0.5" pivotY="0.5" alpha="255">
+<PartText x="0" y="0" width="120" height="20" pivotX="0.5" pivotY="0.5" alpha="255">
 <Text align="CENTER"><Font family="geistmono_medium" size="14" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
 </PartText>
-<PartText x="0" y="18" width="124" height="14" pivotX="0.5" pivotY="0.5" alpha="128">
+<PartText x="0" y="18" width="120" height="14" pivotX="0.5" pivotY="0.5" alpha="128">
 <Text align="CENTER"><Font family="geist_medium" size="10" color="#FFFFFFFF" letterSpacing="0.1"><Upper><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Upper></Font></Text>
 </PartText>
-<PartDraw x="0" y="0" width="124" height="40" pivotX="0.5" pivotY="0.5" alpha="255">
-<Arc centerX="62" centerY="937" width="1800" height="1800" startAngle="-2.53" endAngle="2.53"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
-<Arc centerX="62" centerY="937" width="1800" height="1800" startAngle="-2.53" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-2.53 + 5.05 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
+<PartDraw x="0" y="0" width="120" height="40" pivotX="0.5" pivotY="0.5" alpha="255">
+<Arc centerX="60" centerY="937" width="1800" height="1800" startAngle="-2.44" endAngle="2.44"><Stroke color="#2EFFFFFF" thickness="2.4" cap="ROUND"/></Arc>
+<Arc centerX="60" centerY="937" width="1800" height="1800" startAngle="-2.44" endAngle="0"><Stroke color="[CONFIGURATION.accent.0]" thickness="2.4" cap="ROUND"/><Transform target="endAngle" value="-2.44 + 4.89 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)"/></Arc>
 </PartDraw>
 </Complication>
 <Variant mode="AMBIENT" target="alpha" value="120" duration="0.4" startOffset="0.35" interpolation="EASE_IN_OUT"/>
@@ -2103,14 +2086,14 @@
 </PartDraw>
 <BooleanConfiguration id="aod_accent">
 <BooleanOption id="TRUE">
-<Group name="g_32" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_33" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
 </PartDraw>
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g_33" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
+<Group name="g_34" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0.55" interpolation="EASE_IN_OUT"/>
 <Ellipse x="221" y="221" width="8" height="8"><Fill color="[CONFIGURATION.accent.0]"/></Ellipse>
