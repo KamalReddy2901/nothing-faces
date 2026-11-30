@@ -275,6 +275,7 @@ def orbit(res):
 GYRO_FAR = (Dyn("clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -18", lambda st: -st["ax"] / 3),
             Dyn("clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -18", lambda st: -st["ay"] / 3))
 MOON_STYLE = os.environ.get("MOON_STYLE", "halftone")
+DIAL_WINDOW = os.environ.get("DIAL_WINDOW", "aperture")
 
 
 def moon_nodes(cx, cy, radius, style=MOON_STYLE):
@@ -773,18 +774,52 @@ def dial(res):
 
     hair = Draw([Circle(C, C, 2 * 168, stroke="#1FFFFFFF", sw=1), Circle(C, C, 2 * 124, stroke="#1FFFFFFF", sw=1)],
                 amb=0)
-    # The window: a crisp hairline rectangle over 12 o'clock, split into hour / minute / seconds cells.
-    # The rings slide underneath; each cell holds a fixed, centred readout.
-    lx, lw, ly, lh = C - 38, 76, 8, 132
+    # The window over 12 o'clock, one cell per ring; the rings slide underneath and each cell holds a
+    # fixed, centred readout. Styles: aperture (curved wedge), brackets (spotlight), chamfer (cutout).
+    style = DIAL_WINDOW
     div1, div2 = C - 166, C - 122
-    glass = Draw([RRect(lx, ly, lw, lh, 3, fill="#F2000000")])
-    frame = [RRect(lx, ly, lw, lh, 3, stroke=WHITE, sw=1.4),
-             Line(lx, div1, lx + lw, div1, "#66FFFFFF", 1), Line(lx, div2, lx + lw, div2, "#66FFFFFF", 1)]
-    rim = Draw(frame, amb=150)
+    win = []
+    if style == "aperture":
+        al = 11.5
+        r0, r1 = 92, 221
+        win.append(Draw([Arc(C, C, (r0 + r1) / 2, -al, al, "#F2000000", r1 - r0, "BUTT")]))
+        win.append(Draw([Arc(C, C, r1, -al, al, WHITE, 1.4, "BUTT"), Arc(C, C, r0, -al, al, WHITE, 1.4, "BUTT"),
+                         Line(*ring_xy(r0, -al), *ring_xy(r1, -al), WHITE, 1.4),
+                         Line(*ring_xy(r0, al), *ring_xy(r1, al), WHITE, 1.4),
+                         Arc(C, C, 166, -al, al, "#59FFFFFF", 1, "BUTT"), Arc(C, C, 122, -al, al, "#59FFFFFF", 1, "BUTT")],
+                        amb=150))
+        cells = [(C - 40, 8, 80, 48), (C - 34, 59, 68, 44), (C - 30, 103, 60, 30)]
+    elif style == "brackets":
+        # Spotlight: everything outside the window is dimmed by a scrim; four dot brackets frame it.
+        lx, lw, ly, lh = C - 38, 76, 8, 132
+        win.append(Draw([Arc(C, C, 156, 11, 349, "#8C000000", 132, "BUTT")], amb=0))
+        dots_ = []
+        for cx_, cy_, sx, sy in ((lx, ly, 1, 1), (lx + lw, ly, -1, 1), (lx, ly + lh, 1, -1), (lx + lw, ly + lh, -1, -1)):
+            for i in range(3):
+                dots_.append(Circle(cx_ + sx * i * 5, cy_, 3, fill=WHITE))
+                if i:
+                    dots_.append(Circle(cx_, cy_ + sy * i * 5, 3, fill=WHITE))
+        for y in (div1, div2):
+            dots_ += [Circle(lx + 2, y, 2, fill="#80FFFFFF"), Circle(lx + lw - 2, y, 2, fill="#80FFFFFF")]
+        win.append(Draw(dots_, amb=150))
+        cells = [(lx, ly + 2, lw, div1 - ly - 2), (lx, div1, lw, div2 - div1), (lx, div2, lw, ly + lh - div2)]
+    else:   # chamfer
+        lx, lw, ly, lh, ch = C - 38, 76, 8, 132, 14
+        win.append(Draw([RRect(lx, ly, lw, lh, 0, fill="#F2000000")]))
+        win.append(Draw([Line(lx, ly, lx + lw - ch, ly, WHITE, 1.4), Line(lx + lw - ch, ly, lx + lw, ly + ch, WHITE, 1.4),
+                         Line(lx + lw, ly + ch, lx + lw, ly + lh, WHITE, 1.4),
+                         Line(lx + lw, ly + lh, lx + 22, ly + lh, WHITE, 1.4),
+                         Line(lx, ly, lx, ly + lh - 18, WHITE, 1.4),
+                         Line(lx + 14, div1, lx + lw, div1, "#59FFFFFF", 1),
+                         Line(lx + 14, div2, lx + lw, div2, "#59FFFFFF", 1)], amb=150))
+        for (txt, y0, y1) in (("H", ly, div1), ("M", div1, div2), ("S", div2, ly + lh)):
+            win.append(Text(lx + 3, y0 + 3, 12, 12, "geistmono_medium", 8, Txt(txt), alpha=140, amb=0))
+        cells = [(lx + 6, ly + 2, lw - 6, div1 - ly - 2), (lx + 6, div1, lw - 6, div2 - div1),
+                 (lx + 6, div2, lw - 6, ly + lh - div2)]
     readout = [
-        Clock(lx, ly + 2, lw, div1 - ly - 2, "hh", "geistpixel_circle", 34, amb=255),
-        Clock(lx, div1, lw, div2 - div1, "mm", "geistmono_medium", 24, amb=220),
-        Clock(lx, div2, lw, ly + lh - div2, "ss", "geistmono_medium", 15, color=ACCENT, amb=0),
+        Clock(*cells[0], "hh", "geistpixel_circle", 34, amb=255),
+        Clock(*cells[1], "mm", "geistmono_medium", 24, amb=220),
+        Clock(*cells[2], "ss", "geistmono_medium", 15, color=ACCENT if style != "brackets" else WHITE, amb=0),
     ]
     date = Text(C - 60, C - 62, 120, 18, "geistmono_medium", 13, DATE_TXT, alpha=200, amb=150, spacing=0.12,
                 launch="CALENDAR")
@@ -798,10 +833,10 @@ def dial(res):
     ]
     nodes = [
         Image("dial_texture", os.path.join(res, "dial_texture.png"), amb=0),
-        hair, seconds, minutes, hours, glass, rim, *readout, date, *slots,
+        hair, seconds, minutes, hours, Group(win, name="window"), *readout, date, *slots,
     ]
     # Power-down: texture and seconds go first, then minute ticks, then hours settle; loupe stays.
-    for n, off in zip(nodes, [0.0, 0.05, 0.0, 0.2, 0.4, 0.15, 0.55, 0.6, 0.5, 0.0, 0.3, 0.3, 0.3, 0.3]):
+    for n, off in zip(nodes, [0.0, 0.05, 0.0, 0.2, 0.4, 0.55, 0.6, 0.5, 0.0, 0.3, 0.3, 0.3, 0.3]):
         stagger(n, off)
     configs = [color_config("accent", "accent_label", ACCENTS)]
     return nodes, configs, [(i, n, [o for o in opts if o[0] == "accent"]) for i, n, opts in FLAVORS_2]

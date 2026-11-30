@@ -533,18 +533,23 @@
 </PartText>
 </Group>
 </Group>
+<Group name="window" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
-<RoundRectangle x="187" y="8" width="76" height="132" cornerRadiusX="3" cornerRadiusY="3"><Fill color="#F2000000"/></RoundRectangle>
+<Arc centerX="225" centerY="225" width="313" height="313" startAngle="-11.5" endAngle="11.5"><Stroke color="#F2000000" thickness="129" cap="BUTT"/></Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" alpha="255">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.55" interpolation="EASE_IN_OUT"/>
-<RoundRectangle x="187" y="8" width="76" height="132" cornerRadiusX="3" cornerRadiusY="3"><Stroke color="#FFFFFFFF" thickness="1.4"/></RoundRectangle>
-<Line startX="187" startY="59" endX="263" endY="59"><Stroke color="#66FFFFFF" thickness="1" cap="ROUND"/></Line>
-<Line startX="187" startY="103" endX="263" endY="103"><Stroke color="#66FFFFFF" thickness="1" cap="ROUND"/></Line>
+<Arc centerX="225" centerY="225" width="442" height="442" startAngle="-11.5" endAngle="11.5"><Stroke color="#FFFFFFFF" thickness="1.4" cap="BUTT"/></Arc>
+<Arc centerX="225" centerY="225" width="184" height="184" startAngle="-11.5" endAngle="11.5"><Stroke color="#FFFFFFFF" thickness="1.4" cap="BUTT"/></Arc>
+<Line startX="206.66" startY="134.85" endX="180.94" endY="8.44"><Stroke color="#FFFFFFFF" thickness="1.4" cap="ROUND"/></Line>
+<Line startX="243.34" startY="134.85" endX="269.06" endY="8.44"><Stroke color="#FFFFFFFF" thickness="1.4" cap="ROUND"/></Line>
+<Arc centerX="225" centerY="225" width="332" height="332" startAngle="-11.5" endAngle="11.5"><Stroke color="#59FFFFFF" thickness="1" cap="BUTT"/></Arc>
+<Arc centerX="225" centerY="225" width="244" height="244" startAngle="-11.5" endAngle="11.5"><Stroke color="#59FFFFFF" thickness="1" cap="BUTT"/></Arc>
 </PartDraw>
-<DigitalClock x="187" y="10" width="76" height="49"><Variant mode="AMBIENT" target="alpha" value="255" duration="0.4" startOffset="0.6" interpolation="EASE_IN_OUT"/><TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="49"><Font family="geistpixel_circle" size="34" color="#FFFFFFFF"/></TimeText></DigitalClock>
-<DigitalClock x="187" y="59" width="76" height="44"><Variant mode="AMBIENT" target="alpha" value="220" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/><TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="44"><Font family="geistmono_medium" size="24" color="#FFFFFFFF"/></TimeText></DigitalClock>
-<DigitalClock x="187" y="103" width="76" height="37"><Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/><TimeText format="ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="76" height="37"><Font family="geistmono_medium" size="15" color="[CONFIGURATION.accent.0]"/></TimeText></DigitalClock>
+</Group>
+<DigitalClock x="185" y="8" width="80" height="48"><Variant mode="AMBIENT" target="alpha" value="255" duration="0.4" startOffset="0.6" interpolation="EASE_IN_OUT"/><TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="80" height="48"><Font family="geistpixel_circle" size="34" color="#FFFFFFFF"/></TimeText></DigitalClock>
+<DigitalClock x="191" y="59" width="68" height="44"><Variant mode="AMBIENT" target="alpha" value="220" duration="0.4" startOffset="0.5" interpolation="EASE_IN_OUT"/><TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="68" height="44"><Font family="geistmono_medium" size="24" color="#FFFFFFFF"/></TimeText></DigitalClock>
+<DigitalClock x="195" y="103" width="60" height="30"><Variant mode="AMBIENT" target="alpha" value="0" duration="0.4" startOffset="0" interpolation="EASE_IN_OUT"/><TimeText format="ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="60" height="30"><Font family="geistmono_medium" size="15" color="[CONFIGURATION.accent.0]"/></TimeText></DigitalClock>
 <PartText x="165" y="163" width="120" height="18" pivotX="0.5" pivotY="0.5" alpha="200">
 <Variant mode="AMBIENT" target="alpha" value="150" duration="0.4" startOffset="0.3" interpolation="EASE_IN_OUT"/>
 <Launch target="CALENDAR"/>
