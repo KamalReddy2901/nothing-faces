@@ -24,7 +24,8 @@ Long-press the face, then Customise:
 - **Accent**: Red, Orange, Yellow or White.
 - **Orbit**: ring numerals, dot texture, accent in always-on.
 - **Lunar**: twinkling stars, accent in always-on.
-- **Flavors** (presets): Orbit Signal / Mono / Amber, Lunar and Matrix get similar sets.
+- **Matrix**: dot texture, accent in always-on.
+- **Flavors** (one-tap presets): Signal (red) and Mono (white) on every face, plus Amber on Orbit and Lunar and Glyph (yellow) on Matrix.
 
 ## Taps and complications
 
