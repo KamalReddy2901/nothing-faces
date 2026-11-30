@@ -18,8 +18,8 @@ android {
         applicationId = "app.nothingfaces.lunar"
         minSdk = 36 // Watch Face Format v4 needs Wear OS 6
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1.0"
+        versionCode = 4
+        versionName = "2.2.0"
     }
 
     sourceSets {

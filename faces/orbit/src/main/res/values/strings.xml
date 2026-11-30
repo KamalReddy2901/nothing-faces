@@ -8,7 +8,10 @@
     <string name="accent_white">Mono white</string>
     <string name="aod_accent_label">Accent in always-on</string>
     <string name="ring_numbers_label">Seconds numbers</string>
-    <string name="twinkle_label">Twinkling stars</string>
+    <string name="twinkle_label">Star flares</string>
+    <string name="hero_label">Centre</string>
+    <string name="hero_moon">Moon</string>
+    <string name="hero_penguin">Penguin</string>
     <string name="texture_label">Dot texture</string>
     <string name="slot_top">Top</string>
     <string name="slot_left">Left</string>

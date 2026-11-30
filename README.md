@@ -9,7 +9,7 @@ Geist Mono / Geist Pixel Circle (all SIL OFL 1.1).
 | Face | Package | What moves | Always-on (lit %) |
 | --- | --- | --- | --- |
 | **Orbit** | `app.nothingfaces.orbit` | A 60-position seconds ring glides continuously under a fixed accent dot, with its numerals counter-rotating so they stay upright; dotted minute track; weekday strip; dot-pixel hours and a capsule for minutes that drift with wrist tilt | Hours, minutes, date, sparse ticks (~7 %) |
-| **Lunar** | `app.nothingfaces.lunar` | Analog: month ring and 1–31 date ring with today marked; a dot-matrix moon showing the real phase; a slowly turning star field with twinkling stars, a shooting star every 20 s and tilt parallax; skeleton hands and a sweeping accent seconds hand; two subdials | Hands, moon outline, dimmed rings (~9 %) |
+| **Lunar** | `app.nothingfaces.lunar` | Analog: month ring and 1–31 date ring with today marked; a halftone dot-matrix moon showing the real phase (or a cute dot-matrix penguin that blinks, waddles and waves, and sleeps in always-on); a calm sky of 16 dots with occasional flares and tilt parallax; skeleton hands and a sweeping accent seconds hand; two subdials | Hands, moon outline, dimmed rings (~9 %) |
 | **Matrix** | `app.nothingfaces.matrix` | 5×7 dot-matrix numerals over ghost dots; a scan wave rolls down at each new minute; gliding comet seconds ring; Glyph-style capsule bars for steps and battery; dot-matrix weather glyph | Lit dots only, shrunk (~3 %) |
 
 Motion previews: [orbit](previews/orbit-motion.gif), [lunar](previews/lunar-motion.gif), [matrix](previews/matrix-motion.gif).
@@ -23,7 +23,7 @@ Long-press the face, then Customise:
 
 - **Accent**: Red, Orange, Yellow or White.
 - **Orbit**: ring numerals, dot texture, accent in always-on.
-- **Lunar**: twinkling stars, accent in always-on.
+- **Lunar**: centre (Moon or Penguin), star flares, accent in always-on.
 - **Matrix**: dot texture, accent in always-on.
 - **Flavors** (one-tap presets): Signal (red) and Mono (white) on every face, plus Amber on Orbit and Lunar and Glyph (yellow) on Matrix.
 

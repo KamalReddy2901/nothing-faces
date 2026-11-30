@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image as PILImage, ImageDraw  # noqa: E402
-from wff import (C, H, W, Arc, ArcText, BoolConfig, Circle, Clock, Draw, Dyn, Group, Image, Line, RRect,  # noqa: E402
+from wff import (C, H, W, Arc, ArcText, BoolConfig, ListConfig, list_config, Circle, Clock, Draw, Dyn, Group, Image, Line, RRect,  # noqa: E402
                  Slot, Text, Transform, Txt, bool_config, color_config, dot, ease_in_out, fmt, ring_xy,
                  stagger, svg_text, watchface_xml)
 
@@ -28,7 +28,7 @@ STRINGS = {
     "accent_label": "Accent", "accent_red": "Nothing red", "accent_orange": "Signal orange",
     "accent_yellow": "Glyph yellow", "accent_white": "Mono white",
     "aod_accent_label": "Accent in always-on", "ring_numbers_label": "Seconds numbers",
-    "twinkle_label": "Twinkling stars", "texture_label": "Dot texture",
+    "twinkle_label": "Star flares", "hero_label": "Centre", "hero_moon": "Moon", "hero_penguin": "Penguin", "texture_label": "Dot texture",
     "slot_top": "Top", "slot_left": "Left", "slot_right": "Right", "slot_bottom": "Bottom",
     "slot_lower_left": "Lower left", "slot_lower_right": "Lower right",
     "flavor_signal": "Signal", "flavor_mono": "Mono", "flavor_amber": "Amber", "flavor_glyph": "Glyph",
@@ -272,31 +272,159 @@ def orbit(res):
 # LUNAR - analog perpetual calendar: month / date / weekday rings, a
 # dot-matrix moon with the real phase, twinkling stars, skeleton hands.
 # =====================================================================
-def moon_nodes(cx, cy, radius, pitch, d):
-    rnd = random.Random(7)
-    lit_dots, unlit_dots = [], []
+GYRO_FAR = (Dyn("clamp([ACCELEROMETER_ANGLE_X], -30, 30) / -18", lambda st: -st["ax"] / 3),
+            Dyn("clamp([ACCELEROMETER_ANGLE_Y], -30, 30) / -18", lambda st: -st["ay"] / 3))
+MOON_STYLE = os.environ.get("MOON_STYLE", "halftone")
+
+
+def moon_nodes(cx, cy, radius, style=MOON_STYLE):
+    """Dot-matrix moon with the real phase. Brightness falls off softly across the terminator, the
+    dark side is ghost dots with a slightly brighter rim (earthshine), and maria read as dimmer (glyph) or smaller (halftone) dots."""
+    pitch, d = (8.0, 5.6) if style == "glyph" else (7.0, 5.8)
     pos = "[MOON_PHASE_POSITION]"
-    n = int(radius / pitch)
+    soft = 0.22
+    maria = [(-0.30, -0.25, 0.30), (0.22, -0.32, 0.20), (0.05, 0.30, 0.24), (-0.38, 0.28, 0.14), (0.42, 0.12, 0.12)]
+    lit_dots, ghost_dots = [], []
+    n = int(radius / pitch) + 1
     for iy in range(-n, n + 1):
         for ix in range(-n, n + 1):
             u, v = ix * pitch / radius, iy * pitch / radius
-            if u * u + v * v > 1.0:
+            rr = u * u + v * v
+            if rr > 1.0:
                 continue
             sq = math.sqrt(max(0.0, 1 - v * v))
-            shade = 255 - int(rnd.random() ** 3 * 120)       # dimmer dots read as maria / craters
-            if math.hypot(u + 0.3, v + 0.25) < 0.28 or math.hypot(u - 0.25, v - 0.35) < 0.18:
-                shade = min(shade, 150)
-            expr = ("%s < 14.765 ? (%s >= %s * cos(%s * 0.21277) ? %d : 0) : (%s <= %s * cos(%s * 0.21277) ? %d : 0)"
-                    % (pos, fmt(u), fmt(sq), pos, shade, fmt(u), fmt(-sq), pos, shade))
+            m = max([max(0.0, 1 - math.hypot(u - mx, v - my) / mr) for mx, my, mr in maria] + [0.0])
+            limb = 1 - 0.25 * rr ** 2                       # gentle limb darkening
+            if style == "glyph":
+                shade, dd = int(255 * limb * (1 - 0.42 * min(1, m * 1.6))), d
+            else:
+                shade, dd = int(255 * limb), d * (1 - 0.5 * min(1, m * 1.5)) * (1 - 0.15 * rr)
+            dark = 0
+            span = shade - dark
+            k_wax = "clamp((%s - %s * cos(%s * 0.21277)) / %s, 0, 1)" % (fmt(u), fmt(sq), pos, fmt(soft))
+            k_wan = "clamp((%s * cos(%s * 0.21277) - %s) / %s, 0, 1)" % (fmt(-sq), pos, fmt(u), fmt(soft))
+            expr = "%d + %d * (%s < 14.765 ? %s : %s)" % (dark, span, pos, k_wax, k_wan)
 
-            def fn(st, u=u, sq=sq, shade=shade):
-                p = st["moon"] * 0.21277
-                lit = (u >= sq * math.cos(p)) if st["moon"] < 14.765 else (u <= -sq * math.cos(p))
-                return shade if lit else 0
+            def fn(st, u=u, sq=sq, dark=dark, span=span):
+                c = math.cos(st["moon"] * 0.21277)
+                k = (u - sq * c) / soft if st["moon"] < 14.765 else (-sq * c - u) / soft
+                return dark + span * max(0.0, min(1.0, k))
             x, y = cx + ix * pitch, cy + iy * pitch
-            unlit_dots.append(Circle(x, y, d, fill="#24FFFFFF"))
-            lit_dots.append(dot(x, y, d, alpha=Dyn(expr, fn)))
-    return Group([Draw(unlit_dots, amb=0), Group(lit_dots, amb=120)], name="moon", gyro=GYRO_BACK)
+            # ghost dots hold the disc; the outer ring is a touch brighter, a hint of earthshine on the limb
+            ghost_dots.append(Circle(x, y, dd, fill="#24FFFFFF" if rr > 0.72 else "#17FFFFFF"))
+            lit_dots.append(dot(x, y, dd, alpha=Dyn(expr, fn)))
+    parts = [Draw(ghost_dots, amb=0), Group(lit_dots, amb=130)]
+    if style == "halftone":
+        parts.insert(0, Draw([Arc(cx, cy, radius + 9, 0, 360, "#38FFFFFF", 2.2, dots=48)], amb=0))
+    return Group(parts, name="moon", gyro=GYRO_BACK)
+
+
+PENGUIN = [            # k body, w belly, e eye, p blush, b beak, f feet, l/r flippers
+    "....kkkkk....",
+    "..kkkkkkkkk..",
+    ".kkkkkkkkkkk.",
+    ".kkkekkkekkk.",
+    ".kkpkkbkkpkk.",
+    ".kkkkwwwkkkk.",
+    "lkkkwwwwwkkkr",
+    "lkkwwwwwwwkkr",
+    "llkwwwwwwwkrr",
+    "llkwwwwwwwkrr",
+    ".lkwwwwwwwkr.",
+    "..kkwwwwwkk..",
+    "...kkkkkkk...",
+    "...ff...ff...",
+]
+
+
+def penguin_nodes(cx, cy, pitch=7.4, d=5.6):
+    """Dot-matrix penguin. Blinks every few seconds, waddles every 12 s, waves its right flipper every
+    17 s; in always-on it falls asleep (eyes closed, a little dotted 'z z')."""
+    rows, cols = len(PENGUIN), len(PENGUIN[0])
+    x0, y0 = cx - (cols - 1) / 2 * pitch, cy - (rows - 1) / 2 * pitch
+    pos = lambda r, c: (x0 + c * pitch, y0 + r * pitch)
+    body, belly, accent, blush, eyes, closed, lflip, rflip = [], [], [], [], [], [], [], []
+    for r, line in enumerate(PENGUIN):
+        for c, ch in enumerate(line):
+            x, y = pos(r, c)
+            if ch in "kl":
+                (lflip if ch == "l" else body).append(Circle(x, y, d, fill="#73FFFFFF"))
+            elif ch == "r":
+                rflip.append(Circle(x, y, d, fill="#73FFFFFF"))
+            elif ch == "w":
+                belly.append(Circle(x, y, d, fill=WHITE))
+            elif ch in "bf":
+                accent.append(Circle(x, y, d + (0.6 if ch == "b" else 0), fill=ACCENT))
+            elif ch == "p":
+                body.append(Circle(x, y, d, fill="#73FFFFFF"))
+                blush.append(Circle(x, y, d, fill=ACCENT))
+            elif ch == "e":
+                body.append(Circle(x, y, d, fill="#73FFFFFF"))
+                eyes += [Circle(x, y, d + 3.0, fill=WHITE), Circle(x + 0.9, y + 0.9, 3.2, fill="#FF000000")]
+                closed.append(Line(x - 3.6, y + 0.5, x + 3.6, y + 0.5, WHITE, 1.8))
+    t = "[SECOND_MILLISECOND]"
+    blink_on = lambda v: (v % 4.3 < 0.16) or (v % 13.0 > 6.0 and v % 13.0 < 6.16) or (v % 13.0 > 6.32 and v % 13.0 < 6.48)
+    blink = "(%s %% 4.3 < 0.16 || (%s %% 13 > 6 && %s %% 13 < 6.16) || (%s %% 13 > 6.32 && %s %% 13 < 6.48))" % ((t,) * 5)
+    eyes_open = Draw(eyes, alpha=Dyn("%s ? 0 : 255" % blink, lambda st: 0 if blink_on(st["sms"]) else 255), amb=0)
+    eyes_shut = Group([Draw(closed, alpha=Dyn("%s ? 255 : 0" % blink,
+                                              lambda st: 255 if blink_on(st["sms"]) else 0))], amb=0)
+    sleepy = Group([Draw(closed)], alpha=0, amb=200)
+    # sleep 'z z': two tiny dot-matrix z's above the head, always-on only
+    zs = []
+    for (zx, zy, zp) in ((cx + 38, cy - 62, 3.4), (cx + 54, cy - 80, 4.2)):
+        for (r, c) in ((0, 0), (0, 1), (0, 2), (1, 1), (2, 0), (2, 1), (2, 2)):
+            zs.append(Circle(zx + c * zp, zy + r * zp, zp * 0.8, fill=WHITE))
+    zzz = Group([Draw(zs)], alpha=0, amb=150)
+    sx, sy = pos(7, 11)                                  # right shoulder: flipper pivot
+    wave_on = lambda v: (v + 7) % 17 < 1.6
+    wave = Transform("angle", Dyn(
+        "((%s + 7) %% 17 < 1.6) ? -28 * abs(sin(%s * 7.85)) : 0" % (t, t),
+        lambda st: -28 * abs(math.sin(st["sms"] * 7.85)) if wave_on(st["sms"]) else 0))
+    flip_r = Draw(rflip, angle=wave, pivot=(sx / W, sy / H))
+    feet_y = pos(rows - 1, 0)[1] + d / 2
+    waddle = Transform("angle", Dyn(
+        "(%s %% 12 < 1.9) ? 6 * sin(%s * 9.42) : 0" % (t, t),
+        lambda st: 6 * math.sin(st["sms"] * 9.42) if st["sms"] % 12 < 1.9 else 0))
+    figure = Group([
+        Draw(body + lflip, amb=70), flip_r,
+        Draw(belly, amb=120), BoolConfig("aod_accent", [Draw(accent)], [Draw(accent, amb=0)]),
+        Draw(blush, alpha=150, amb=0),
+        eyes_open, eyes_shut, sleepy,
+    ], name="penguin_figure", angle=waddle, pivot=(cx / W, feet_y / H))
+    return Group([figure, zzz], name="penguin", gyro=GYRO_BACK)
+
+
+def sky_nodes():
+    """A restrained sky: 16 precise dots that never move except with wrist tilt; three of them flare
+    briefly, one at a time, every 13 to 23 s."""
+    rnd = random.Random(11)
+    pts = []
+    while len(pts) < 16:
+        r, a = rnd.uniform(78, 150), rnd.uniform(0, 360)
+        x, y = ring_xy(r, a)
+        if any(math.hypot(x - sx, y - sy) < 46 for sx, sy in ((C - 108, C), (C + 108, C))):
+            continue
+        if y > C + 50 and abs(r - 121) < 16 or abs(x - C) < 72 and C + 54 < y < C + 82:
+            continue                                       # weekday arc and phase name
+        if abs(x - C) < 66 and 80 < y < 128:               # top complication
+            continue
+        if any(math.hypot(x - px, y - py) < 34 for px, py, _, _ in pts):
+            continue
+        pts.append((x, y, rnd.choice([2.0, 2.4, 2.4, 3.0]), rnd.choice([70, 90, 110, 140, 170])))
+    stars = []
+    for i, (x, y, d, a) in enumerate(pts):
+        if i < 3:
+            period, off = (13, 17, 23)[i], (2.0, 8.5, 15.0)[i]
+            flare = "clamp(1 - abs(([SECOND_MILLISECOND] + %s) %% %d - 1) / 1, 0, 1)" % (fmt(off), period)
+            stars.append(dot(x, y, d + 0.6, alpha=Dyn(
+                "%d + %d * %s" % (a, 255 - a, flare),
+                lambda st, a=a, p=period, o=off: a + (255 - a) * max(0, min(1, 1 - abs((st["sms"] + o) % p - 1))))))
+        else:
+            stars.append(dot(x, y, d, alpha=a))
+    twinklers, still = stars[:3], stars[3:]
+    plain = [dot(x, y, d, alpha=a) for x, y, d, a in pts[:3]]
+    return Group([Group(still), BoolConfig("twinkle", [Group(twinklers)], [Group(plain)])],
+                 name="sky", amb=0, gyro=GYRO_FAR)
 
 
 def lunar(res):
@@ -331,68 +459,13 @@ def lunar(res):
     nodes.append(BoolConfig("aod_accent", [Group(dpills)], [Group(dpills, amb=0)]))
     nodes.append(Group(dlabels, name="dates"))
 
-    # Night sky: a baked field of ~300 faint stars plus twinkling glints, slowly turning (one turn per
-    # 10 min, continuous), with tilt parallax, and a shooting star every 20 s. All off in always-on.
-    rnd = random.Random(42)
-
-    def clear(x, y, pad=0):
-        r = math.hypot(x - C, y - C)
-        if r > 150 or (y > C + 50 and abs(r - 121) < 13) or (abs(x - C) < 72 and C + 56 < y < C + 80):
-            return False                      # keep the weekday arc and the phase name legible
-        return all(math.hypot(x - sx, y - sy) > 40 + pad for sx, sy in ((C - 108, C), (C + 108, C)))
-
-    def paint_sky(g, k):
-        sky = random.Random(9)
-        n = 0
-        while n < 320:
-            r, a = 150 * math.sqrt(sky.random()), sky.uniform(0, 360)
-            x, y = ring_xy(r, a)
-            if not clear(x, y, -12):
-                continue
-            # a faint diagonal "milky way" band gets extra, finer stars
-            band = abs((x - C) * 0.6 - (y - C) * 0.8) < 26
-            if not band and sky.random() < 0.45:
-                continue
-            sz = sky.choice([0.9, 1.1, 1.3, 1.3, 1.6, 2.0]) * (0.8 if band else 1)
-            al = int(min(230, 40 + sky.random() ** 2.2 * 200))
-            g.ellipse([(x - sz) * k, (y - sz) * k, (x + sz) * k, (y + sz) * k], fill=(255, 255, 255, al))
-            n += 1
-
-    texture(os.path.join(res, "lunar_sky.png"), paint_sky)
-    twinklers, glints = [], []
-    while len(twinklers) < 26:
-        r, a = rnd.uniform(40, 148), rnd.uniform(0, 360)
-        x, y = ring_xy(r, a)
-        if not clear(x, y):
-            continue
-        f, ph = rnd.uniform(0.5, 1.6), rnd.uniform(0, 6.28)
-        base, amp = rnd.randint(30, 70), rnd.randint(120, 185)
-        tw = Dyn("%d + %d * abs(sin([SECOND_MILLISECOND] * %s + %s))" % (base, amp, fmt(f), fmt(ph)),
-                 lambda st, b=base, am=amp, f=f, ph=ph: b + am * abs(math.sin(st["sms"] * f + ph)))
-        if len(glints) < 7 and r > 70:          # brighter stars with a soft halo
-            glints.append(Draw([Circle(x, y, 11, fill="#26FFFFFF"), Circle(x, y, 3.6, fill=WHITE)], alpha=tw))
-        else:
-            twinklers.append(dot(x, y, rnd.choice([2.2, 2.6, 3.0]), alpha=tw))
-    turn = Transform("angle", Dyn("([MINUTE] % 10 * 60 + [SECOND_MILLISECOND]) * 0.6",
-                                  lambda st: ((st["m"] % 10) * 60 + st["sms"]) * 0.6))
-    sky = Group([Image("lunar_sky", os.path.join(res, "lunar_sky.png")),
-                 BoolConfig("twinkle", [Group(twinklers + glints)], [])], name="sky", angle=turn)
-    # Shooting star: a short bright head and a longer dim tail sliding along a big off-centre arc.
-    ph = "([SECOND_MILLISECOND] % 20)"
-    pyph = lambda st: st["sms"] % 20
-    mcx, mcy, mr = C - 330, C - 420, 520           # path: upper right, falling toward the centre
-    head = lambda st: 122 + pyph(st) * 18
-    hexpr = "122 + %s * 18" % ph
-    meteor = Group([
-        Draw([Arc(mcx, mcy, mr, Dyn(hexpr + " - 7", lambda st: head(st) - 7), Dyn(hexpr, head), "#66FFFFFF", 1.2)]),
-        Draw([Arc(mcx, mcy, mr, Dyn(hexpr + " - 2", lambda st: head(st) - 2), Dyn(hexpr, head), WHITE, 2.0)]),
-    ], name="meteor", alpha=Dyn("%s < 1.1 ? 255 * (1 - %s / 1.1) : 0" % (ph, ph),
-                                lambda st: 255 * (1 - pyph(st) / 1.1) if pyph(st) < 1.1 else 0))
-    nodes.append(Group([sky, BoolConfig("twinkle", [meteor], [])], name="night", amb=0, gyro=GYRO_BACK))
-    nodes.append(moon_nodes(C, C - 2, 58, 7.25, 5.0))
-    nodes.append(Text(C - 70, C + 60, 140, 16, "geistmono_medium", 9.5,
+    # Sky and moon
+    nodes.append(sky_nodes())
+    phase_name = Text(C - 70, C + 60, 140, 16, "geistmono_medium", 9.5,
                       Txt("%s", [Dyn("[MOON_PHASE_TYPE_STRING]", lambda st: "Waxing gibbous")], upper=True),
-                      alpha=110, amb=80, spacing=0.12))
+                      alpha=110, amb=80, spacing=0.12)
+    nodes.append(ListConfig("hero", [("0", [moon_nodes(C, C - 2, 56), phase_name]),
+                                     ("1", [penguin_nodes(C, C + 4)])]))
 
     # Weekday arc along the bottom, upright labels
     days = [("MON", 2), ("TUE", 3), ("WED", 4), ("THU", 5), ("FRI", 6), ("SAT", 7), ("SUN", 1)]
@@ -430,9 +503,10 @@ def lunar(res):
         Draw([Line(C, C + 34, C, C - 182, ACCENT, 1.8, "BUTT"), Circle(C, C + 30, 9, stroke=ACCENT, sw=2),
               Circle(C, C, 9, fill=ACCENT), Circle(C, C, 3.4, fill="#FF000000")], angle=second, amb=0),
     ]
-    configs = [color_config("accent", "accent_label", ACCENTS), bool_config("twinkle", "twinkle_label"),
-               bool_config("aod_accent", "aod_accent_label")]
-    offs = [0.3, 0.2, 0.25, 0.2, 0.25, 0.0, 0.4, 0.1, 0.2, 0.25, 0.3, 0.3, 0.3, 0.3, 0.35, 0.55, 0.55, 0.55, 0.55, 0.0]
+    configs = [color_config("accent", "accent_label", ACCENTS),
+               list_config("hero", "hero_label", [("0", "hero_moon"), ("1", "hero_penguin")]),
+               bool_config("twinkle", "twinkle_label"), bool_config("aod_accent", "aod_accent_label")]
+    offs = [0.3, 0.2, 0.25, 0.2, 0.25, 0.0, 0.4, 0.2, 0.25, 0.3, 0.3, 0.3, 0.3, 0.35, 0.55, 0.55, 0.55, 0.55, 0.0]
     for n, off in zip(nodes, offs):
         stagger(n, off)
     flavors = [("0", "flavor_signal", [("accent", "0"), ("twinkle", "TRUE"), ("aod_accent", "TRUE")]),
