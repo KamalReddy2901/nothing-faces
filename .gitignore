@@ -7,3 +7,4 @@ local.properties
 # Release signing stays out of git
 keystore.properties
 *.jks
+__pycache__/

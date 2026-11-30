@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "nothing-faces"
-include(":faces:glyph", ":faces:micro", ":faces:matrix")
+include(":faces:orbit", ":faces:lunar", ":faces:matrix")

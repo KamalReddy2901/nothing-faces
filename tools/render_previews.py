@@ -6,6 +6,7 @@ in-app preview drawable for each face. Needs Node + Playwright (Chromium) and Pi
 Previews approximate the on-watch renderer; they are not pixel-exact.
 """
 import base64
+import math
 import json
 import os
 import subprocess
@@ -13,7 +14,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_faces import FACES, ROOT  # noqa: E402
+from build_faces import FACES, ROOT, build  # noqa: E402
 from wff import state, svg_doc  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -69,11 +70,19 @@ def main():
     tmp = tempfile.mkdtemp()
     jobs, gifs = [], {}
     for key, face in FACES.items():
-        nodes = face["build"]()
+        nodes = build(key)[0]
         shots = {"active": state(42.3), "ambient": state(42.3, ambient=True)}
         # Motion: 3 s of the live face. Matrix shows the minute rolling over (scan wave + new digits).
         start = 58.6 if key == "matrix" else 41.0
-        frames = [state(start + i / 15) for i in range(45)]
+        frames = [state(start + i / 15, accel=(2.5 * math.sin(i / 9), 1.5 * math.cos(i / 11))) for i in range(54)]
+        # Then the staggered power-down into always-on (1.2 s) and a short hold.
+        t_end = start + 54 / 15
+        for j in range(18):
+            st = state(t_end + j / 15)
+            st["amb_p"] = min(1.0, j / 15)
+            frames.append(st)
+        for j in range(10):
+            frames.append(state(t_end + 18 / 15, ambient=True))
         for name, st in shots.items():
             svg = os.path.join(tmp, "%s-%s.svg" % (key, name))
             open(svg, "w").write(svg_doc(nodes, st, css))

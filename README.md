@@ -1,36 +1,48 @@
 # Nothing Faces
 
-Three Nothing OS 5.0-style watch faces for Wear OS 5+ (built for the Galaxy Watch 7), written in
-Watch Face Format v2. Black canvas, white type, `#D71921` red used once per face, Geist / Geist Mono /
-Geist Pixel Circle (all SIL OFL 1.1).
+Three Nothing OS 5.0-style watch faces for the Galaxy Watch 7 (Wear OS 6), written in
+Watch Face Format v4. Black canvas, white type, one accent colour (red by default), Geist /
+Geist Mono / Geist Pixel Circle (all SIL OFL 1.1).
 
 ![All faces, active on top, always-on below](previews/all-faces.png)
 
 | Face | Package | What moves | Always-on (lit %) |
 | --- | --- | --- | --- |
-| **Glyph** | `app.nothingfaces.glyph` | 60-dot ring fills with the seconds, led by a red comet with a fading trail; the dot-pixel hero drifts a few px with wrist tilt | 12 dim hour dots and one dot on the current minute, hero time, dim complication (~8 %) |
-| **Micro** | `app.nothingfaces.micro` | Red seconds tick sweeps the bezel; a red dot pulses in time with your live heart rate; steps (left) and battery (right) dot arcs fill up | Hour ticks, date and time only (~5 %) |
-| **Matrix** | `app.nothingfaces.matrix` | 5×7 dot-matrix numerals with unlit dots at 14 %; a scan wave rolls down the grid at the top of every minute; the red centre dot blinks each second | Lit dots only, shrunk to 60 % (~3 %) |
+| **Orbit** | `app.nothingfaces.orbit` | A 60-position seconds ring rotates under a fixed accent dot, with its numerals counter-rotating so they stay upright; dotted minute track; weekday strip; dot-pixel hours and a capsule for minutes that drift with wrist tilt | Hours, minutes, date, sparse ticks (~7 %) |
+| **Lunar** | `app.nothingfaces.lunar` | Analog: month ring and 1–31 date ring with today marked; a dot-matrix moon showing the real phase; twinkling stars with tilt parallax; skeleton hands and a sweeping accent seconds hand; two subdials | Hands, moon outline, dimmed rings (~9 %) |
+| **Matrix** | `app.nothingfaces.matrix` | 5×7 dot-matrix numerals over ghost dots; a scan wave rolls down at each new minute; comet seconds ring; Glyph-style bars for steps and battery; dot-matrix weather glyph | Lit dots only, shrunk (~3 %) |
 
-Motion previews: [glyph](previews/glyph-motion.gif), [micro](previews/micro-motion.gif), [matrix](previews/matrix-motion.gif).
-Previews come from the same model as the XML but are rendered in a browser, so they approximate the watch.
+Motion previews: [orbit](previews/orbit-motion.gif), [lunar](previews/lunar-motion.gif), [matrix](previews/matrix-motion.gif).
+Each GIF ends with the staggered power-down into always-on (elements fade out one after another
+using WFF v4 Variant `duration`/`startOffset`). Previews come from the same model as the XML but are
+rendered in a browser, so they approximate the watch.
+
+## Styles
+
+Long-press the face, then Customise:
+
+- **Accent**: Red, Orange, Yellow or White.
+- **Orbit**: ring numerals, dot texture, accent in always-on.
+- **Lunar**: twinkling stars, accent in always-on.
+- **Flavors** (presets): Orbit Signal / Mono / Amber, Lunar and Matrix get similar sets.
 
 ## Taps and complications
 
-- Tap the date on any face to open Calendar. On Micro, tap BPM for heart rate and BATT for battery.
-- Every slot accepts SHORT_TEXT and RANGED_VALUE; long-press the face, then Customise, to pick a provider.
-- Defaults try your own apps first and fall back to a system provider if they aren't installed:
-  - Glyph bottom: Money Tap "Today" (fallback: steps)
-  - Micro left: Money Tap "Remaining" (fallback: battery); Micro right: CraftOnWrist "Pending" (fallback: notifications)
-  - Matrix top: battery
-- StructuredOnWrist has no complication yet; once it has one it can be picked in any slot.
+- Tap the date for Calendar, the battery bar for battery, the heart rate slot for heart rate.
+- Slots size themselves to their text (arc pills on Orbit) and draw RANGED_VALUE as accent progress.
+- Defaults try Kamal's apps first and fall back to a system provider if they aren't installed:
+  - StructuredOnWrist "Now / Next" (Orbit top arc, Lunar top). Needs StructuredOnWrist 0.11.0+.
+  - Money Tap "Today" (Orbit lower left, Matrix bottom) and "Remaining" (Lunar left subdial).
+  - CraftOnWrist "Pending" (Orbit lower right, Lunar right subdial).
+- Matrix shows the weather condition as a 9×9 dot glyph (sun/moon, partly cloudy, cloud, rain,
+  storm, snow, fog, wind) with the temperature, and `--°` when weather is unavailable.
 
 ## Layout
 
 ```
 faces/<name>/        one APK per face (WFF allows one face per package)
 shared/res/font/     Geist, Geist Mono, Geist Pixel Circle (OFL, see shared/OFL-Geist.txt)
-tools/wff.py         tiny scene model: emits WFF XML and an SVG preview from one source
+tools/wff.py         small scene model: emits WFF XML and an SVG preview from one source
 tools/build_faces.py the three faces; writes faces/*/src/main/res/raw/watchface.xml
 tools/validate.py    checks the XML against the official WFF XSD
 tools/render_previews.py  PNG + GIF previews and the picker preview drawable
@@ -40,18 +52,20 @@ tools/render_previews.py  PNG + GIF previews and the picker preview drawable
 
 ```
 python3 tools/build_faces.py
+python3 tools/validate.py <dir with WFF 4 XSDs>
 python3 tools/render_previews.py      # needs Node + Playwright + Pillow
 ./gradlew assembleRelease
 ```
 
-Release signing reads `keystore.properties` at the repo root (git-ignored). Without it, release
-builds fall back to the debug key, which can't update an install signed with the release key.
+minSdk is 36 because WFF v4 needs Wear OS 6. Release signing reads `keystore.properties` at the
+repo root (git-ignored). Without it, release builds fall back to the debug key, which can't update
+an install signed with the release key.
 
 ## Checks run
 
-- All three `watchface.xml` files validate against the official WFF v2 XSD (shipped inside
+- All three `watchface.xml` files validate against the official WFF v4 XSD (shipped inside
   Google's `validator-push-cli`).
-- Google's validator passes the WFF, memory-footprint, manifest, SDK and signature checks. It flags
-  two Watch Face Push-only rules (package naming for Push installs, and the `classes.dex` AGP always
-  adds), which don't apply to a normal adb install.
+- Google's validator passes 8 of 10 checks (WFF, memory footprint, manifest, SDK, signature). The
+  two it flags are Watch Face Push-only rules (package naming for Push installs, and the
+  `classes.dex` AGP always adds), which don't apply to an adb install.
 - Not yet run on a real watch.
